@@ -1,0 +1,204 @@
+---
+// Typing Panel with Timed Pixel Creature Runner & Visualized Scorecard - Vercel Minimalist Aesthetic
+---
+
+<div class="app-card typing-panel-card" id="typing-session-card">
+  <!-- Top Timer Mode Bar (15s, 30s, 60s) -->
+  <div class="timer-mode-bar">
+    <div class="timer-pills-wrap" id="timer-mode-selector">
+      <span class="timer-bar-label">Timer:</span>
+      <button type="button" class="timer-pill-btn" data-time="15">15s</button>
+      <button type="button" class="timer-pill-btn active" data-time="30">30s</button>
+      <button type="button" class="timer-pill-btn" data-time="60">60s</button>
+    </div>
+
+    <div class="timer-countdown-display" id="timer-countdown-badge">30s</div>
+  </div>
+
+  <!-- Pixel Creature Runner Track with Generous Breathing Room -->
+  <div class="bot-runner-track-wrap" id="bot-runner-track-wrap" aria-hidden="true">
+    <div class="bot-runner-track">
+      <div class="bot-runner-progress" id="bot-runner-progress"></div>
+      
+      <!-- Exact 8-bit Pixel Creature Sprite from User Reference -->
+      <div class="pixel-bot-runner" id="pixel-bot-runner">
+        <svg width="26" height="26" viewBox="0 0 20 20" fill="currentColor" class="pixel-avatar-svg">
+          <!-- Two Antennae / Ears -->
+          <rect x="8.5" y="1" width="1.4" height="2.5" />
+          <rect x="11.5" y="1" width="1.4" height="2.5" />
+          <!-- Head Base -->
+          <rect x="6.5" y="3.5" width="8" height="7" rx="0.5" />
+          <!-- Block Eyes (cutout with bg color) -->
+          <rect class="avatar-eye" x="7.8" y="5.2" width="2.2" height="1.6" fill="var(--bg-card)" />
+          <rect class="avatar-eye" x="11.5" y="5.2" width="2.2" height="1.6" fill="var(--bg-card)" />
+          <!-- Mouth slit -->
+          <rect class="avatar-mouth" x="9.2" y="8" width="2.8" height="0.9" fill="var(--bg-card)" />
+          <!-- Tail & Back Rump -->
+          <rect x="3.2" y="9.2" width="2.2" height="1.8" />
+          <rect x="4.8" y="7.5" width="2.2" height="3.5" />
+          <!-- Main Torso -->
+          <rect x="6.5" y="8.5" width="7.5" height="4.5" />
+          <!-- Front Chest / Paw -->
+          <rect x="14" y="9.2" width="2" height="1.8" />
+          <!-- Stubby Running Legs (animated) -->
+          <rect class="bot-leg leg-left" x="5.5" y="13" width="2.4" height="3.8" rx="0.4" />
+          <rect class="bot-leg leg-right" x="11" y="13" width="2.6" height="3.8" rx="0.4" />
+        </svg>
+      </div>
+
+      <!-- Finish Line Flag -->
+      <div class="finish-line-flag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+          <line x1="4" y1="22" x2="4" y2="15"></line>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Typing Prompt Target Area -->
+  <div class="typing-target-area" id="typing-target-box" tabindex="0" role="textbox" aria-label="Interactive typing prompt area">
+    <div class="typing-prompt-display" id="typing-prompt-display">
+      <!-- Injected dynamically by typing engine -->
+    </div>
+  </div>
+
+  <!-- Minimal Bottom Action & Hint Bar -->
+  <div class="typing-actions-bar">
+    <div class="typing-hint" id="typing-status-hint">
+      <span>Start typing to begin</span>
+      <span class="hint-separator">•</span>
+      <kbd class="key-hint">Tab</kbd>
+      <span>to reset</span>
+    </div>
+    
+    <div class="typing-actions-buttons">
+      <button type="button" id="btn-restart-typing" class="btn btn-secondary btn-sm" title="Reset test with a new prompt (Tab)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Detailed Session Scorecard Modal with 3 Data Visualizations -->
+<div class="modal-overlay" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="results-dialog-title">
+  <div class="modal-content results-modal-content">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="results-dialog-title">Test Complete</h3>
+        <p class="results-subtitle" id="results-diff-text">Keystroke telemetry & performance diagnostics</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-icon-sm modal-close-trigger" aria-label="Close modal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body results-body-scroll">
+      <!-- 1. Hero Scorecard -->
+      <div class="results-hero-grid">
+        <div class="results-hero-card primary">
+          <span class="hero-label">Net Speed</span>
+          <div class="hero-val-wrap">
+            <span class="hero-val" id="results-wpm">0</span>
+            <span class="hero-unit">WPM</span>
+          </div>
+          <span class="hero-sub" id="results-cpm">0 CPM</span>
+        </div>
+
+        <div class="results-hero-card">
+          <span class="hero-label">Accuracy</span>
+          <div class="hero-val-wrap">
+            <span class="hero-val" id="results-accuracy">100%</span>
+          </div>
+          <span class="hero-sub" id="results-accuracy-sub">0 errors</span>
+        </div>
+
+        <div class="results-hero-card">
+          <span class="hero-label">Time</span>
+          <div class="hero-val-wrap">
+            <span class="hero-val" id="results-duration">0s</span>
+          </div>
+          <span class="hero-sub" id="results-total-keys">0 keystrokes</span>
+        </div>
+      </div>
+
+      <!-- 2. Data Visualizations Section -->
+      <div class="scorecard-visuals-grid">
+        <!-- Viz A: WPM Cadence Speed Graph -->
+        <div class="viz-card">
+          <div class="viz-header">
+            <span class="viz-title">Speed Progression Curve</span>
+            <span class="viz-badge" id="results-peak-wpm">Peak: 0 WPM</span>
+          </div>
+          <div class="viz-chart-wrap" id="wpm-chart-container">
+            <svg id="wpm-chart-svg" viewBox="0 0 400 100" preserveAspectRatio="none" class="wpm-chart-svg">
+              <defs>
+                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="chart-area-path" d="M0,100 L400,100 Z" fill="url(#chartGradient)" />
+              <path id="chart-line-path" d="M0,100 L400,100" fill="none" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Viz B & C: Accuracy Breakdown & Rhythm Consistency -->
+        <div class="viz-metrics-row">
+          <!-- Viz B: Accuracy Heatmap & Mistypes -->
+          <div class="viz-card sub-card">
+            <span class="viz-title">Key Accuracy Breakdown</span>
+            <div class="accuracy-bar-track">
+              <div class="accuracy-bar-fill" id="results-acc-bar" style="width: 100%;"></div>
+            </div>
+            <div class="mistypes-list" id="results-mistypes-wrap">
+              <span class="mistype-chip clean">Zero mistypes!</span>
+            </div>
+          </div>
+
+          <!-- Viz C: Cadence Consistency Gauge -->
+          <div class="viz-card sub-card">
+            <span class="viz-title">Rhythm & Consistency</span>
+            <div class="consistency-gauge-wrap">
+              <div class="gauge-val" id="results-consistency">98%</div>
+              <span class="gauge-desc">Cadence steadiness</span>
+            </div>
+            <div class="consistency-ratio-text" id="results-raw-ratio">Raw: 0 WPM • Net: 0 WPM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Tier & Skill Evaluation Card -->
+      <div class="tier-evaluation-card" id="tier-eval-card">
+        <div class="tier-icon-wrap" id="tier-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="tier-details">
+          <div class="tier-badge-title" id="tier-title">Master Typist</div>
+          <div class="tier-description" id="tier-desc">Exceptional speed and keystroke precision.</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons (Try Again only) -->
+      <div class="results-actions-row">
+        <button type="button" id="btn-results-try-again" class="btn btn-primary" style="width: 100%;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Try Again</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

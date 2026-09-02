@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import TypingPanel from '../components/TypingPanel.astro';
+import ConfigPanel from '../components/ConfigPanel.astro';
+import KeyboardStage from '../components/KeyboardStage.astro';
+import SoundBrowserModal from '../components/SoundBrowserModal.astro';
+import AmbientModal from '../components/AmbientModal.astro';
+import HelpModal from '../components/HelpModal.astro';
+import ZenMode from '../components/ZenMode.astro';
+---
+
+<Layout>
+  <!-- Top App Header -->
+  <Header />
+
+  <!-- Main Tool Workspace -->
+  <main class="container app-workspace">
+    <!-- Top Row: Full-Width Typing Block with Pixel Runner -->
+    <section class="typing-section" aria-label="Typing Practice Area">
+      <TypingPanel />
+    </section>
+
+    <!-- Bottom Row: Keyboard Block on Left, Resizer Splitter, Setting Block on Right -->
+    <section class="bottom-grid-section" id="bottom-grid-section" aria-label="Virtual Keyboard and Configuration Settings">
+      <div class="keyboard-grid-col" id="keyboard-grid-col">
+        <KeyboardStage />
+      </div>
+      
+      <!-- Interactive Column Resizer Splitter Handle -->
+      <div class="col-resizer-bar" id="col-resizer-bar" title="Drag to resize Keyboard and Studio columns" role="separator" aria-orientation="vertical">
+        <div class="resizer-handle-grip"></div>
+      </div>
+
+      <div class="settings-grid-col" id="settings-grid-col">
+        <ConfigPanel />
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <SoundBrowserModal />
+  <AmbientModal />
+  <HelpModal />
+  <ZenMode />
+
+  <!-- Application Client Controller -->
+  <script src="../scripts/app.ts"></script>
+</Layout>

@@ -1,0 +1,84 @@
+---
+// Keyloom Header Component - Vercel Minimalist Aesthetic
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="M6 8h.01" />
+          <path d="M10 8h.01" />
+          <path d="M14 8h.01" />
+          <path d="M18 8h.01" />
+          <path d="M6 12h.01" />
+          <path d="M10 12h.01" />
+          <path d="M14 12h.01" />
+          <path d="M18 12h.01" />
+          <path d="M7 16h10" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Keyloom</span>
+        <span class="brand-tagline">keyboard sound simulator</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Zen Mode Button -->
+      <button 
+        type="button" 
+        id="btn-enter-zen" 
+        class="btn btn-secondary btn-sm"
+        title="Enter distraction-free freeform Zen mode"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span>Zen Mode</span>
+      </button>
+
+      <!-- Dark / Light Theme Toggle -->
+      <button
+        type="button"
+        id="btn-toggle-theme"
+        class="btn btn-ghost btn-icon-sm"
+        title="Toggle dark / light theme"
+        aria-label="Toggle theme mode"
+      >
+        <span id="theme-toggle-icon" class="theme-icon-slot">
+          <svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </span>
+      </button>
+
+      <!-- How to Use / Quick Guide Help Button -->
+      <button
+        type="button"
+        id="btn-open-help"
+        class="btn btn-ghost btn-icon-sm btn-help-trigger"
+        title="How to use Keyloom"
+        aria-label="Quick user guide"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

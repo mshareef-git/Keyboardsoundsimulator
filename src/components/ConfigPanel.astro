@@ -1,0 +1,143 @@
+---
+// Studio Sound & Audio Configuration Card
+import { KEY_PRESETS, KEYBOARD_CASE_COLORS } from '../data/keyboards';
+---
+
+<div class="app-card config-panel-card" id="config-panel-card">
+  <!-- Minimal Top Action Bar with Sound Effects Tag (in #D71921 Red) & Randomize Button -->
+  <div class="config-top-bar">
+    <div class="config-compact-tag sound-effects-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span>Sound Effects</span>
+    </div>
+
+    <!-- Randomize Combo Button (Randomizes Sound, Ambient, Layout, Case) -->
+    <button type="button" id="btn-random-sound" class="btn btn-random-highlight btn-xs" title="Randomize sound effect, ambient track, and keyboard layout">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 3 21 3 21 8"></polyline>
+        <line x1="4" y1="20" x2="21" y2="3"></line>
+        <polyline points="21 16 21 21 16 21"></polyline>
+        <line x1="15" y1="15" x2="21" y2="21"></line>
+        <line x1="4" y1="4" x2="9" y2="9"></line>
+      </svg>
+      <span>Randomize</span>
+    </button>
+  </div>
+
+  <!-- 4 Stacked Interactive Blocks -->
+  <div class="stacked-sound-blocks">
+    <!-- 1. SOUND EFFECT Block -->
+    <div class="sound-block-item" id="btn-change-sound" role="button" tabindex="0" title="Click to browse and change switch sounds">
+      <div class="block-icon-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M6 8h.01"></path>
+          <path d="M10 8h.01"></path>
+          <path d="M14 8h.01"></path>
+          <path d="M18 8h.01"></path>
+          <path d="M7 16h10"></path>
+        </svg>
+      </div>
+      <div class="block-details">
+        <span class="block-label">Sound Effect</span>
+        <span class="block-current-value" id="current-sound-name">🟢 Razer Green (Blackwidow Elite)</span>
+        <span class="block-sub-value" id="current-sound-desc">Device Profiles • 19 audio samples</span>
+      </div>
+      <div class="block-arrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 2. AMBIENT SOUND Block -->
+    <div class="sound-block-item" id="btn-browse-ambient" role="button" tabindex="0" title="Click to choose ambient soundscapes">
+      <div class="block-icon-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+        </svg>
+      </div>
+      <div class="block-details">
+        <span class="block-label">Ambient Sound</span>
+        <span class="block-current-value" id="current-ambient-name">🎧 No ambient sound</span>
+        <span class="block-sub-value" id="current-ambient-desc">Relaxing background atmosphere</span>
+      </div>
+      <div class="block-arrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 3. AMBIENT PLAYBACK Block -->
+    <div class="sound-block-item action-block" id="btn-toggle-ambient" role="button" tabindex="0" title="Toggle ambient sound playback">
+      <div class="block-icon-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>
+        </svg>
+      </div>
+      <div class="block-details">
+        <span class="block-label">Ambient Playback</span>
+        <span class="block-current-value" id="ambient-play-status">Currently Stopped</span>
+      </div>
+      <div class="ambient-toggle-pill" id="ambient-btn-content">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Play</span>
+      </div>
+    </div>
+
+    <!-- 4. KEYBOARD LAYOUT Block -->
+    <div class="layout-block-card">
+      <div class="layout-block-header">
+        <span class="block-label">Keyboard Layout</span>
+      </div>
+      <div class="config-select-row">
+        <select id="select-preset" class="custom-select" aria-label="Keyboard layout preset">
+          {KEY_PRESETS.map(preset => (<option value={preset.id}>{preset.name}</option>))}
+        </select>
+        <select id="select-case-color" class="custom-select" aria-label="Case color finish">
+          {KEYBOARD_CASE_COLORS.map(caseOpt => (<option value={caseOpt.id}>{caseOpt.name}</option>))}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Master Volume Slider at Bottom with Smooth Drag Track -->
+  <div class="master-volume-container">
+    <div class="box-volume-control" id="master-box-volume">
+      <div class="box-volume-header">
+        <div class="box-volume-label-wrap">
+          <button type="button" id="btn-toggle-mute" class="btn btn-ghost btn-icon-xs" title="Toggle sound mute" aria-label="Toggle mute">
+            <span id="mute-btn-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </span>
+          </button>
+          <span class="slider-label">Volume</span>
+        </div>
+        <span class="box-volume-pct" id="master-volume-pct">80%</span>
+      </div>
+      <div class="box-stepper-track" id="master-stepper-track" title="Click or drag to adjust volume">
+        <div class="volume-segment active" data-level="0.1"></div>
+        <div class="volume-segment active" data-level="0.2"></div>
+        <div class="volume-segment active" data-level="0.3"></div>
+        <div class="volume-segment active" data-level="0.4"></div>
+        <div class="volume-segment active" data-level="0.5"></div>
+        <div class="volume-segment active" data-level="0.6"></div>
+        <div class="volume-segment active" data-level="0.7"></div>
+        <div class="volume-segment active" data-level="0.8"></div>
+        <div class="volume-segment" data-level="0.9"></div>
+        <div class="volume-segment" data-level="1.0"></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+---
+// Keyboard Event Inspector Drawer
+---
+
+<aside class="inspector-drawer" id="inspector-drawer" role="complementary" aria-label="Hardware Event Inspector">
+  <div class="modal-header">
+    <div>
+      <h3 class="modal-title">Event Inspector</h3>
+      <span class="badge-subtle">Hardware Telemetry</span>
+    </div>
+    <button type="button" id="btn-close-inspector" class="btn btn-ghost btn-icon-sm" aria-label="Close inspector">✕</button>
+  </div>
+
+  <div class="inspector-body">
+    <table class="inspector-table">
+      <tbody>
+        <tr>
+          <td>event.key</td>
+          <td id="ins-key">-</td>
+        </tr>
+        <tr>
+          <td>event.code</td>
+          <td id="ins-code">-</td>
+        </tr>
+        <tr>
+          <td>event.keyCode</td>
+          <td id="ins-keycode">-</td>
+        </tr>
+        <tr>
+          <td>location</td>
+          <td id="ins-location">-</td>
+        </tr>
+        <tr>
+          <td>repeat</td>
+          <td id="ins-repeat">false</td>
+        </tr>
+        <tr>
+          <td>shiftKey</td>
+          <td id="ins-shift">false</td>
+        </tr>
+        <tr>
+          <td>ctrlKey</td>
+          <td id="ins-ctrl">false</td>
+        </tr>
+        <tr>
+          <td>altKey</td>
+          <td id="ins-alt">false</td>
+        </tr>
+        <tr>
+          <td>metaKey</td>
+          <td id="ins-meta">false</td>
+        </tr>
+        <tr>
+          <td>timestamp</td>
+          <td id="ins-timestamp">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</aside>

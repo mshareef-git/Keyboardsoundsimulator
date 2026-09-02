@@ -1,0 +1,57 @@
+---
+// Studio Switch Sound Browser Modal - Redesigned matching modern sound library layout
+import { SOUND_CATEGORIES } from '../data/sound-packs.generated';
+---
+
+<div class="modal-overlay" id="sound-browser-modal" role="dialog" aria-modal="true" aria-labelledby="sound-modal-heading">
+  <div class="modal-content studio-sound-modal-content">
+    <!-- Close Button -->
+    <button type="button" class="btn btn-ghost btn-icon-sm modal-close-btn modal-close-trigger" aria-label="Close modal">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Hero Banner Header -->
+    <div class="sound-studio-header">
+      <h2 class="studio-hero-title" id="sound-modal-heading">
+        Every switch has a voice. <span class="studio-hero-accent">Find yours.</span>
+      </h2>
+      <p class="studio-hero-subtitle">
+        42 studio-recorded switches, tuned soundscapes, and a live mix — built for people who type for the feeling of it.
+      </p>
+
+      <!-- Search & Filters -->
+      <div class="studio-filter-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="search" 
+            id="sound-search-input" 
+            class="search-input" 
+            placeholder="Search switches (e.g. Razer, Cherry MX, Box Jade, Thock)..." 
+            aria-label="Search sound packs"
+          />
+        </div>
+
+        <div class="modal-tabs" id="sound-categories-tabs" role="tablist">
+          <button type="button" class="modal-tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+          {SOUND_CATEGORIES.map(cat => cat !== 'All' && (
+            <button type="button" class="modal-tab-btn" data-category={cat} role="tab" aria-selected="false">{cat}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Cards Grid -->
+    <div class="sound-studio-body">
+      <div class="studio-switch-grid" id="sound-packs-list" role="list">
+        <!-- Rendered dynamically by app.ts -->
+      </div>
+    </div>
+  </div>
+</div>

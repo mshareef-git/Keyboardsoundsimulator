@@ -1,0 +1,91 @@
+---
+// Distraction-Free Center-Aligned Freeform Zen Mode - Vercel Minimalist Aesthetic
+---
+
+<div class="zen-overlay" id="zen-mode-overlay" role="region" aria-label="Distraction-Free Freeform Zen Typing Mode">
+  <!-- Minimal Top Bar (No Logo, Clean Controls Only) -->
+  <div class="zen-top-bar">
+    <div class="zen-spacer"></div>
+    
+    <div class="zen-actions">
+      <!-- Clear Zen Text Button -->
+      <button type="button" id="btn-zen-clear" class="btn btn-ghost btn-sm" title="Clear text (Tab)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Clear</span>
+      </button>
+
+      <!-- Theme toggle inside Zen Mode -->
+      <button
+        type="button"
+        id="btn-zen-toggle-theme"
+        class="btn btn-ghost btn-icon-sm"
+        title="Toggle dark / light theme"
+        aria-label="Toggle theme mode"
+      >
+        <span id="zen-theme-toggle-icon" class="theme-icon-slot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Exit Zen Button -->
+      <button type="button" id="btn-exit-zen" class="btn btn-secondary btn-sm" title="Exit Zen Mode (ESC)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span>Exit (ESC)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Center Zen Typing Canvas (Dead-Centered on Screen) -->
+  <div class="zen-center-area">
+    <div class="zen-freeform-box" id="zen-prompt-display">
+      <span class="zen-placeholder" id="zen-placeholder">Start typing...</span><span class="zen-caret-cursor"></span>
+    </div>
+
+    <!-- Live Telemetry Strip Directly Below Typing Canvas -->
+    <div class="zen-live-stats-strip" id="zen-live-stats-strip">
+      <div class="zen-stat-pill">
+        <span class="zen-stat-label">WPM</span>
+        <span class="zen-stat-val" id="zen-metric-wpm">0</span>
+      </div>
+      <div class="zen-stat-dot">•</div>
+      <div class="zen-stat-pill">
+        <span class="zen-stat-label">CPM</span>
+        <span class="zen-stat-val" id="zen-metric-cpm">0</span>
+      </div>
+      <div class="zen-stat-dot">•</div>
+      <div class="zen-stat-pill">
+        <span class="zen-stat-label">WORDS</span>
+        <span class="zen-stat-val" id="zen-metric-words">0</span>
+      </div>
+      <div class="zen-stat-dot">•</div>
+      <div class="zen-stat-pill">
+        <span class="zen-stat-label">CHARS</span>
+        <span class="zen-stat-val" id="zen-metric-chars">0</span>
+      </div>
+      <div class="zen-stat-dot">•</div>
+      <div class="zen-stat-pill">
+        <span class="zen-stat-label">TIME</span>
+        <span class="zen-stat-val" id="zen-metric-time">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Empty Spacer -->
+  <div class="zen-bottom-spacer"></div>
+</div>

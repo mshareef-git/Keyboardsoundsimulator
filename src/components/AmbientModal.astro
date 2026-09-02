@@ -1,0 +1,43 @@
+---
+// Ambient Soundscapes Studio Modal - Matching modern studio design
+import { AMBIENT_CATEGORIES } from '../data/ambient-tracks';
+---
+
+<div class="modal-overlay" id="ambient-modal" role="dialog" aria-modal="true" aria-labelledby="ambient-modal-heading">
+  <div class="modal-content studio-sound-modal-content">
+    <!-- Close Button -->
+    <button type="button" class="btn btn-ghost btn-icon-sm modal-close-btn modal-close-trigger" aria-label="Close modal">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Hero Banner Header -->
+    <div class="sound-studio-header">
+      <h2 class="studio-hero-title" id="ambient-modal-heading">
+        Layer an atmosphere. <span class="studio-hero-accent">Tune your focus.</span>
+      </h2>
+      <p class="studio-hero-subtitle">
+        13 high-fidelity ambient soundscapes designed to accompany your mechanical typing cadence.
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="studio-filter-row">
+        <div class="modal-tabs" id="ambient-categories-tabs" role="tablist">
+          <button type="button" class="modal-tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+          {AMBIENT_CATEGORIES.map(cat => cat !== 'All' && (
+            <button type="button" class="modal-tab-btn" data-category={cat} role="tab" aria-selected="false">{cat}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Cards Grid -->
+    <div class="sound-studio-body">
+      <div class="studio-switch-grid" id="ambient-tracks-list" role="list">
+        <!-- Rendered dynamically by app.ts -->
+      </div>
+    </div>
+  </div>
+</div>

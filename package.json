@@ -1,0 +1,21 @@
+{
+  "name": "",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "manifest": "node scripts/build-sound-manifest.mjs",
+    "dev": "node scripts/build-sound-manifest.mjs && astro dev",
+    "build": "node scripts/build-sound-manifest.mjs && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.2.10"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}
