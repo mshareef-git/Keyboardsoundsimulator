@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Keyloom | Mechanical Keyboard Simulator & Typing Lab',
-  description = 'Experience 42 authentic mechanical switch sound packs, soothing ambient audio, tactile interactive layouts (Full, TKL, 75%, 65%, HHKB), and real-time typing analytics in a distraction-free editorial interface.'
+  title = 'Mechanical Keyboard Simulator | Online Keyboard Sound Test & Effects',
+  description = 'Free online mechanical keyboard simulator and sound test. Experience 42 authentic mechanical keyboard switches, sound effects, custom 60%, 75%, TKL layouts, and ambient audio.'
 } = Astro.props;
 ---
 
@@ -26,6 +26,7 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content="mechanical keyboard simulator, keyboard simulator, keyboard sound effect, mechanical keyboard sound simulator, mechanical keyboard sound test, mechanical keyboard switches, 75% mechanical keyboard, 60% mechanical keyboard, custom mechanical keyboard, mechvibes alternative" />
     
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="STkOfSxLey3St9YLy6wn3LNeusRGyAGeUUshri9F93Q" />
@@ -38,24 +39,70 @@ const {
     <meta property="og:url" content="https://keyboardsoundsimulator.pages.dev/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Keyloom" />
+    <meta property="og:site_name" content="Keyloom Keyboard Sound Simulator" />
     <meta name="theme-color" content="#181715" />
 
-    <!-- Structured Data (JSON-LD) for SEO Rich Snippets -->
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Structured Data (JSON-LD) for SEO WebApplication & FAQPage -->
     <script type="application/ld+json" is:inline>
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Keyloom Keyboard Sound Simulator",
-        "url": "https://keyboardsoundsimulator.pages.dev/",
-        "description": "Experience 42 authentic mechanical switch sound packs, soothing ambient audio, tactile interactive layouts, and real-time typing analytics.",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "All",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Keyloom Mechanical Keyboard Simulator",
+            "url": "https://keyboardsoundsimulator.pages.dev/",
+            "description": "Free interactive mechanical keyboard sound simulator and sound test with 42 authentic switch audio packs, typing test, and ambient audio.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a mechanical keyboard sound simulator?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A mechanical keyboard sound simulator is an online application that plays recorded real-world keystroke audio samples synchronized to your physical keyboard or virtual keypresses. It allows you to experience how different switches (Clicky, Tactile, Linear, and Topre) sound before purchasing expensive custom keyboard kits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Keyloom compare to desktop sound apps like Mechvibes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "While desktop sound apps like Mechvibes require downloading and running background system processes, Keyloom works directly inside any web browser. It features 42 curated sound packs, real-time typing analytics, ambient soundscapes, and an interactive 3D visual keyboard with zero setup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which mechanical keyboard switch produces the most thock?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Thock is characterized by a deep, low-pitched bottom-out sound. Switches known for deep thock include lubed Gateron Ink Black V2, Holy Panda, Boba U4T, and Topre electro-capacitive keyboards with thick PBT keycaps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I test different keyboard sizes like 60% or 75%?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Keyloom provides interactive layout presets including 60%, 65%, 75% (the most popular mechanical keyboard layout), Tenkeyless (TKL), and Full Size with customizable keycap colorways."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
 
