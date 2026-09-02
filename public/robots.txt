@@ -2,8 +2,8 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://keyboardsoundsimulator.com
+Host: https://keyboardsoundsimulator.pages.dev
 
 # Sitemaps
-Sitemap: https://keyboardsoundsimulator.com/sitemap-index.xml
-Sitemap: https://keyboardsoundsimulator.com/sitemap.xml
+Sitemap: https://keyboardsoundsimulator.pages.dev/sitemap-index.xml
+Sitemap: https://keyboardsoundsimulator.pages.dev/sitemap.xml

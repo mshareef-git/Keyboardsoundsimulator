@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "keyboardsoundsimulator",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -10,12 +10,16 @@
     "dev": "node scripts/build-sound-manifest.mjs && astro dev",
     "build": "node scripts/build-sound-manifest.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name keyboardsoundsimulator --branch main"
   },
   "dependencies": {
     "astro": "^7.2.10"
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "wrangler": "^4.128.0"
   }
 }
