@@ -1,117 +1,30 @@
 ---
 import '../styles/global.css';
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = 'Mechanical Keyboard Simulator | Online Keyboard Sound Test & Effects',
-  description = 'Free online mechanical keyboard simulator and sound test. Experience 42 authentic mechanical keyboard switches, sound effects, custom 60%, 75%, TKL layouts, and ambient audio.'
-} = Astro.props;
+import { translations, locales, localePath, SITE, type Locale } from '../i18n/content';
+const { lang = 'en' } = Astro.props as { lang?: Locale };
+const copy = translations[lang];
+const canonical = SITE + localePath(lang);
+const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Keyloom', url: canonical, description: copy.description, inLanguage: lang, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
 ---
-
 <!doctype html>
-<html lang="en" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="KeyboardSoundSimulator" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content="mechanical keyboard simulator, keyboard simulator, keyboard sound effect, mechanical keyboard sound simulator, mechanical keyboard sound test, mechanical keyboard switches, 75% mechanical keyboard, 60% mechanical keyboard, custom mechanical keyboard, mechvibes alternative" />
-    
-    <!-- Google Search Console Verification -->
-    <meta name="google-site-verification" content="STkOfSxLey3St9YLy6wn3LNeusRGyAGeUUshri9F93Q" />
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://keyboardsoundsimulator.pages.dev/" />
-    
-    <!-- Open Graph / Meta -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://keyboardsoundsimulator.pages.dev/" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Keyloom Keyboard Sound Simulator" />
-    <meta name="theme-color" content="#181715" />
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-
-    <!-- Structured Data (JSON-LD) for SEO WebApplication & FAQPage -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "Keyloom Mechanical Keyboard Simulator",
-            "url": "https://keyboardsoundsimulator.pages.dev/",
-            "description": "Free interactive mechanical keyboard sound simulator and sound test with 42 authentic switch audio packs, typing test, and ambient audio.",
-            "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "All",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What is a mechanical keyboard sound simulator?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "A mechanical keyboard sound simulator is an online application that plays recorded real-world keystroke audio samples synchronized to your physical keyboard or virtual keypresses. It allows you to experience how different switches (Clicky, Tactile, Linear, and Topre) sound before purchasing expensive custom keyboard kits."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How does Keyloom compare to desktop sound apps like Mechvibes?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "While desktop sound apps like Mechvibes require downloading and running background system processes, Keyloom works directly inside any web browser. It features 42 curated sound packs, real-time typing analytics, ambient soundscapes, and an interactive 3D visual keyboard with zero setup."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which mechanical keyboard switch produces the most thock?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Thock is characterized by a deep, low-pitched bottom-out sound. Switches known for deep thock include lubed Gateron Ink Black V2, Holy Panda, Boba U4T, and Topre electro-capacitive keyboards with thick PBT keycaps."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I test different keyboard sizes like 60% or 75%?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Keyloom provides interactive layout presets including 60%, 65%, 75% (the most popular mechanical keyboard layout), Tenkeyless (TKL), and Full Size with customizable keycap colorways."
-                }
-              }
-            ]
-          }
-        ]
-      }
-    </script>
-
-    <!-- Google Fonts: Geist Sans & Geist Mono, Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <slot />
-  </body>
-</html>
+<html lang={lang} data-theme="dark"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{copy.title} | Keyloom</title>
+<meta name="description" content={copy.description} />
+<meta name="google-site-verification" content="STkOfSxLey3St9YLy6wn3LNeusRGyAGeUUshri9F93Q" />
+<link rel="canonical" href={canonical} />
+{locales.map(code => <link rel="alternate" hreflang={code} href={SITE + localePath(code)} />)}
+<link rel="alternate" hreflang="x-default" href={SITE + '/'} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={copy.title} />
+<meta property="og:description" content={copy.description} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={copy.title} />
+<meta name="twitter:description" content={copy.description} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</head><body><slot /></body></html>

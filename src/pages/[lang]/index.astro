@@ -1,0 +1,7 @@
+---
+import SimulatorPage from '../../components/SimulatorPage.astro';
+import { locales } from '../../i18n/content';
+export function getStaticPaths() { return locales.filter(lang => lang !== 'en').map(lang => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props;
+---
+<SimulatorPage lang={lang} />
