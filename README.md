@@ -1,46 +1,50 @@
-# Astro Starter Kit: Basics
+# Keyboard Sound Simulator
 
-```sh
-npm create astro@latest -- --template basics
+A web-based simulator for exploring keyboard sounds, customizing keyboards, and practicing typing.
+
+<img width="1803" height="948" alt="image" src="https://github.com/user-attachments/assets/49f04c58-e607-4da3-9b4b-7c14e62d21f0" />
+<img width="1797" height="909" alt="image" src="https://github.com/user-attachments/assets/508b9475-429f-4472-a2df-069935c009de" />
+<img width="1794" height="939" alt="image" src="https://github.com/user-attachments/assets/30b8c33c-4cbc-4b1b-a134-e029fa838b2c" />
+<img width="1809" height="951" alt="image" src="https://github.com/user-attachments/assets/23222726-3edc-499d-808d-7936a690c226" />
+
+
+[Live website](https://keyboardsoundsimulator.pages.dev)
+
+## Stack
+
+- Astro
+- TypeScript
+- CSS
+- Cloudflare Pages
+
+## Features
+
+- Interactive virtual keyboard
+- Keyboard sound library
+- Sound customization
+- Typing practice
+- Zen mode
+- Multilingual support
+
+## Structure
+
+- `src/components/` — Interface components
+- `src/pages/` — Routes
+- `src/layouts/` — Page layouts
+- `src/scripts/` — Application logic
+- `src/i18n/` — Translations
+- `public/` — Static assets
+- `scripts/` — Build, testing and benchmarking
+
+## Development
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Build
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm run build
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
