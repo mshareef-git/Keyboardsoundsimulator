@@ -33,7 +33,7 @@ const STORAGE_KEY = 'keyloom_user_state_v2';
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   version: 2,
-  themeMode: 'dark',
+  themeMode: 'light',
   keyboardPresetId: 'oblivion_fullsize',
   caseColorId: 'charcoal',
   soundPackId: 'cherrymx-brown-pbt',

@@ -34,7 +34,7 @@ export class KeyloomApp {
     const prefs = storage.getPreferences();
 
     // 1. Theme initialization
-    this.applyTheme(prefs.themeMode || 'dark');
+    this.applyTheme(prefs.themeMode || 'light');
 
     // 2. High-Performance Audio Engine initialization
     const linkPack = new URLSearchParams(location.search).get('sound');
