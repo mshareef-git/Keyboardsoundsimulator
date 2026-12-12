@@ -1,92 +1,132 @@
 ---
-// How to Use Keyloom - Minimalist Guide Modal
+import { Keyboard, AudioLines, Timer, Mountain, X } from '@lucide/astro';
+import Mascot from './Mascot.astro';
+
+const tips = [
+  [Keyboard, 'Try a key', 'Type on your keyboard or tap the keys on screen to hear the current sound.'],
+  [
+    AudioLines,
+    'Mix your sound',
+    'Choose the sound name to browse. Tap a row to listen and + to use it. Select the wave to add background audio.',
+  ],
+  [
+    Timer,
+    'Test your speed',
+    'Pick a duration and start typing the prompt. Follow the red runner to track your progress.',
+  ],
+  [
+    Mountain,
+    'Type at your own pace',
+    'Write freely in Zen Mode or type words to push the boulder uphill in the typing game.',
+  ],
+] as const;
 ---
 
-<div class="modal-overlay" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
-  <div class="modal-content help-modal-content">
-    <div class="modal-header">
-      <div>
-        <h3 class="modal-title" id="help-modal-title">How to Use Keyloom</h3>
-        <p class="results-subtitle">A quick primer to mechanical sound simulation</p>
-      </div>
-      <button type="button" class="btn btn-ghost btn-icon-sm modal-close-trigger" aria-label="Close modal">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
+<dialog id="help-modal" lang="en" aria-labelledby="help-modal-title">
+  <header>
+    <Mascot />
+    <h2 id="help-modal-title">How to use Keyloom</h2>
+    <form method="dialog">
+      <button class="btn btn-ghost btn-icon-sm" aria-label="Close guide">
+        <X size={18} />
       </button>
-    </div>
-
-    <div class="modal-body">
-      <div class="help-grid">
-        <div class="help-card">
-          <div class="help-card-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="M6 8h.01" />
-              <path d="M10 8h.01" />
-              <path d="M14 8h.01" />
-              <path d="M18 8h.01" />
-              <path d="M7 16h10" />
-            </svg>
-          </div>
-          <div class="help-card-content">
-            <h4>1. Type Anywhere</h4>
-            <p>Press any key on your physical keyboard or click the interactive virtual keys to trigger ultra-low-latency mechanical sound feedback.</p>
-          </div>
+    </form>
+  </header>
+  <ul>
+    {tips.map(([Icon, title, text]) => (
+      <li>
+        <Icon size={18} />
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
         </div>
-
-        <div class="help-card">
-          <div class="help-card-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-          </div>
-          <div class="help-card-content">
-            <h4>2. Switch Sounds & Ambience</h4>
-            <p>Select the keyboard sound name to browse packs. Tap a row to listen, then use + to select a sound. Use the wave to add ambience. <a style="color:inherit" href="/sounds/">Explore the sound library</a>.</p>
-          </div>
-        </div>
-
-        <div class="help-card">
-          <div class="help-card-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </div>
-          <div class="help-card-content">
-            <h4>3. Timed Sprints & Pixel Bot</h4>
-            <p>Select a 15s, 30s, or 60s sprint mode. As you type, the cute pixel bot sprints across the track to the finish line!</p>
-          </div>
-        </div>
-
-        <div class="help-card">
-          <div class="help-card-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <polyline points="9 21 3 21 3 15"></polyline>
-              <line x1="21" y1="3" x2="14" y2="10"></line>
-              <line x1="3" y1="21" x2="10" y2="14"></line>
-            </svg>
-          </div>
-          <div class="help-card-content">
-            <h4>4. Freeform Zen Mode</h4>
-            <p>Enter distraction-free Zen mode to type anything freely without constraints, complete with real-time cadence and speed metrics.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shortcuts Section -->
-      <div class="help-shortcuts-block">
-        <span class="help-shortcuts-title">Quick Keyboard Shortcuts</span>
-        <div class="shortcuts-row">
-          <div class="shortcut-item"><kbd>Tab</kbd><span>Reset / New Test</span></div>
-          <div class="shortcut-item"><kbd>Esc</kbd><span>Close Modals / Exit Zen</span></div>
-          <div class="shortcut-item"><kbd>Space</kbd><span>Advance Word</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+      </li>
+    ))}
+  </ul>
+  <footer>
+    <span>
+      <kbd>Tab</kbd> Restart
+    </span>
+    <span>
+      <kbd>Esc</kbd> Close or exit Zen
+    </span>
+    <a href="/sounds/">Sound library</a>
+  </footer>
+</dialog>
+<style>
+  dialog {
+    margin: auto;
+    width: min(465px, 94vw);
+    max-height: 90dvh;
+    padding: 0 20px;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-dropdown);
+  }
+  dialog::backdrop {
+    background: #0007;
+    backdrop-filter: blur(4px);
+  }
+  header,
+  li,
+  footer {
+    display: flex;
+    gap: 12px;
+  }
+  header,
+  footer {
+    align-items: center;
+    padding: 16px 0;
+  }
+  header {
+    border-bottom: 1px solid var(--border-color);
+    gap: 8px;
+  }
+  header > :global(svg) {
+    color: var(--accent-red);
+  }
+  form,
+  a {
+    margin-left: auto;
+  }
+  h2 {
+    font-size: 19px;
+    letter-spacing: -0.035em;
+  }
+  ul {
+    display: grid;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  li > :global(svg) {
+    flex: none;
+    margin: 2px 4px;
+  }
+  h3 {
+    font-size: 14px;
+  }
+  p {
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  footer {
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+  }
+  kbd {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 5px;
+    margin-right: 3px;
+    font-family: var(--font-mono);
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+</style>

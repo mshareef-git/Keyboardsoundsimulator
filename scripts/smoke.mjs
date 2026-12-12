@@ -27,6 +27,15 @@ try {
   assert(startupBytes < 550000, 'Startup exceeded 550 kB');
   assert(!entries.some((url) => /game\.|\.webp|BigBlue|media\/ambient/.test(url)));
   assert(entries.filter((url) => url.includes('/media/keyboard/')).length <= 2);
+  await click('#btn-language');
+  await page.waitForSelector('#languages:popover-open');
+  assert.equal(await page.locator('#languages a').count(), 10);
+  assert.equal(await page.textContent('#languages [aria-current]'), 'English');
+  await page.keyboard.press('Escape');
+  await click('#btn-open-help');
+  await page.waitForSelector('#help-modal[open]');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('dialog[open]').count(), 0);
   await click('#btn-toggle-theme');
   for (const mode of ['mist', 'meadow', 'default']) {
     await click('#cycle-background');
@@ -122,6 +131,12 @@ try {
   await click('li:visible a');
   await page.waitForSelector('#current-sound-name');
   assert.match(await page.textContent('#current-sound-name'), /Aenvori/);
+  await click('#btn-language');
+  await click('#languages [hreflang=es]');
+  await page.waitForURL('**/es/');
+  assert.equal(await page.textContent('#languages [aria-current]'), 'Español');
+  await click('#btn-open-help');
+  await click('#help-modal button');
   assert.deepEqual(errors, []);
   console.log('Smoke checks passed');
 } finally {

@@ -8,14 +8,14 @@ import SoundBrowserModal from './SoundBrowserModal.astro';
 
 import HelpModal from './HelpModal.astro';
 import ZenMode from './ZenMode.astro';
-import { translations, locales, localePath, type Locale } from '../i18n/content';
+import { translations, type Locale } from '../i18n/content';
 const { lang = 'en' } = Astro.props as { lang?: Locale };
 const copy = translations[lang];
 ---
 
 <Layout lang={lang}>
   <!-- Top App Header -->
-  <Header title={copy.title} />
+  <Header lang={lang} />
 
   <!-- Main Tool Workspace -->
   <main class="container app-workspace" lang="en">
@@ -57,13 +57,6 @@ const copy = translations[lang];
         <p>{copy.note}</p>
       </section>
     )}
-    <nav class="locale-links" aria-label="Languages">
-      {locales.map((code) => (
-        <a href={localePath(code)} hreflang={code} lang={code}>
-          {translations[code].name}
-        </a>
-      ))}
-    </nav>
   </main>
 
   <!-- Modals -->

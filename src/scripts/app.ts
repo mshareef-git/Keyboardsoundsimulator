@@ -155,7 +155,7 @@ export class KeyloomApp {
       if (event.persisted) location.reload();
     });
     window.addEventListener('keydown', (e) => {
-      if (document.querySelector('dialog[open]') || e.isComposing) return;
+      if (e.isComposing || document.querySelector('dialog[open]') || document.getElementById('languages')?.matches(':popover-open')) return;
       const code = e.code;
       const scancode = this.keyboard.getScancodeForCode(code);
 
@@ -418,7 +418,13 @@ export class KeyloomApp {
     document.getElementById('btn-enter-zen')?.addEventListener('click', () => this.enterZenMode());
     document.getElementById('btn-zen-toggle-theme')?.addEventListener('click', () => this.toggleTheme());
     document.getElementById('btn-zen-clear')?.addEventListener('click', () => this.clearZenMode());
-    document.getElementById('btn-open-help')?.addEventListener('click', () => this.openHelpModal());
+    const help = document.querySelector<HTMLDialogElement>('#help-modal')!;
+    document.getElementById('btn-open-help')?.addEventListener('click', () => help.showModal());
+    help.onclick = (event) => {
+      if (event.target !== help) return;
+      const rect = help.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) help.close();
+    };
 
     // 2. Timer Mode selector pills (15s, 30s, 60s)
     document.querySelectorAll<HTMLButtonElement>('.timer-pill-btn').forEach((btn) => {
@@ -594,10 +600,6 @@ export class KeyloomApp {
   private updateSoundPackDisplay(pack: SoundPack): void {
     const nameEl = document.getElementById('current-sound-name');
     if (nameEl) nameEl.textContent = pack.name.replace(' Keycaps)', ')');
-  }
-
-  public openHelpModal() {
-    document.getElementById('help-modal')?.classList.add('open');
   }
 
   private updateMuteButtonUI(muted: boolean) {

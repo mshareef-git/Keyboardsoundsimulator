@@ -16,13 +16,13 @@ import {
 } from '@lucide/astro';
 import { KEY_PRESETS, KEYBOARD_CASE_COLORS } from '../data/keyboards';
 const waves = [0, 0.85, 1.6].map((phase) =>
-  Array.from({ length: 201 }, (_, i) => {
-    const x = i / 200;
+  Array.from({ length: 101 }, (_, i) => {
+    const x = i / 100;
     return (
       (i ? 'L' : 'M') +
-      i +
+      i * 2 +
       ' ' +
-      (17 + Math.sin(x * Math.PI * 8.6 + phase) * Math.sin(x * Math.PI) * (phase ? 10 : 15)).toFixed(2)
+      (17 + Math.sin(x * Math.PI * 8.6 + phase) * Math.sin(x * Math.PI) * (phase ? 10 : 15)).toFixed(1)
     );
   }).join(' '),
 );
