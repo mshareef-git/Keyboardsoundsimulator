@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Generated from THINGS by npm run manifest
+/public/media/
+# Imported game source is maintained in src/game
+/THINGS/new assests/Sishpys typing game/
+
+# Local design review and desktop font originals
+/design-preview/
+/THINGS/helvetica/

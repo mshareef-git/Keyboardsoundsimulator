@@ -1,3 +1,4 @@
+import { brightness, compress } from './compress-audio.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,7 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 const kbSoundsDir = path.join(rootDir, 'THINGS', 'Keyboard sound');
+const extraDir = path.join(rootDir, 'THINGS', 'new assests', 'new sound effects');
 const ambientSoundsDir = path.join(rootDir, 'THINGS', 'ambient sounds');
 
 const pubMediaKbDir = path.join(rootDir, 'public', 'media', 'keyboard');
@@ -278,15 +280,12 @@ const packMetadataOverrides = {
 
 // 1. Process Keyboard Sound Packs
 const soundPacks = [];
-const packFolders = fs.readdirSync(kbSoundsDir).filter(f => {
-  const full = path.join(kbSoundsDir, f);
-  return fs.statSync(full).isDirectory();
-});
-
-console.log(`Found ${packFolders.length} sound pack folders.`);
-
-for (const folderName of packFolders) {
-  const folderPath = path.join(kbSoundsDir, folderName);
+const customTones = new Map();
+const packFolders = [kbSoundsDir, extraDir].flatMap(dir =>
+  fs.readdirSync(dir, {withFileTypes:true}).filter(f => f.isDirectory())
+    .map(f => ({folderName:f.name, folderPath:path.join(dir, f.name)}))
+);
+for (const {folderName, folderPath} of packFolders) {
   const safePackId = folderName.toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
   const pubPackDir = path.join(pubMediaKbDir, safePackId);
   fs.mkdirSync(pubPackDir, { recursive: true });
@@ -311,8 +310,9 @@ for (const folderName of packFolders) {
     const base = path.basename(audioFile, ext).replace(/[^a-zA-Z0-9_-]/g, '_');
     const safeAudioFileName = `${base}${ext}`;
     const destFile = path.join(pubPackDir, safeAudioFileName);
-    fs.copyFileSync(srcFile, destFile);
-    const pubUrl = `/media/keyboard/${safePackId}/${safeAudioFileName}`;
+    const encoded = /\.wav$/i.test(ext) && compress(srcFile,destFile);
+    if (!encoded) fs.copyFileSync(srcFile, destFile);
+    const pubUrl = `/media/keyboard/${safePackId}/${encoded ? path.basename(encoded) : safeAudioFileName}`;
     fileNameMap.set(audioFile, pubUrl);
   }
 
@@ -348,24 +348,43 @@ for (const folderName of packFolders) {
 
   const override = packMetadataOverrides[folderName] || {};
   const name = override.name || config.name || folderName;
-  const category = override.category || 'Mechanical Switches';
-  const tags = override.tags || ['keyboard', 'audio'];
+  const extraTags = { cat:'animal', 'bubble-wrap':'pop', 'iphone-keyboard':'phone', 'macbook-keyboard':'laptop', ps5:'console' };
+  const category = folderName==='Lincoln Typewriter' ? 'Device Profiles' :
+    override.category || (['cat','bubble-wrap'].includes(folderName) ? 'Novelty & Fun'
+    : folderName === 'ps5' ? 'Gaming & Digital'
+    : folderName.endsWith('-keyboard') ? 'Device Profiles' : 'Mechanical Switches');
+  if (folderPath.startsWith(extraDir) && !extraTags[folderName]) {
+    const values=audioFilesInFolder.map(file=>brightness(path.join(folderPath,file))).filter(Number.isFinite).sort((a,b)=>a-b);
+    if (values.length) customTones.set(safePackId,values[Math.floor(values.length/2)]);
+  }
+  if (!previewUrl || soundPacks.some(p => p.id === safePackId)) throw Error('Empty or duplicate pack '+folderName);
+  if (folderPath.startsWith(extraDir) && Object.keys(defines).length !== Object.keys(origDefines).length)
+    throw Error('Unresolved key mappings in '+folderName);
+  const tags = override.tags || [extraTags[folderName] || 'keyboard'];
   const description = override.description || 'Interactive acoustic sound pack.';
 
   soundPacks.push({
     id: safePackId,
-    folderName,
     name,
     category,
     tags,
     description,
     audioCount: audioFilesInFolder.length,
-    definesCount: Object.keys(defines).length,
     previewUrl,
     soundUrls: allCopiedUrls,
     defines
   });
 }
+
+// The custom packs have no switch metadata. Group by relative brightness
+// using the median across clips, without inferring hardware or switch feel.
+const ranked = soundPacks.filter(p=>customTones.has(p.id)).sort((a,b)=>customTones.get(a.id)-customTones.get(b.id));
+ranked.forEach((pack,i)=>{
+  const tone=['Deep','Balanced','Bright'][Math.floor(i*3/ranked.length)];
+  pack.category=tone+' keys';
+  pack.tags=[tone.toLowerCase(),'keyboard'];
+  pack.description=tone+' keyboard';
+});
 
 // Sort sound packs alphabetically by name
 soundPacks.sort((a, b) => a.name.localeCompare(b.name));
@@ -373,13 +392,18 @@ soundPacks.sort((a, b) => a.name.localeCompare(b.name));
 console.log(`Successfully generated metadata for ${soundPacks.length} sound packs.`);
 
 // Write Sound Packs Manifest TypeScript file
+// Keep repeated URL prefixes and scancode paths out of the client bundle.
+const compact = soundPacks.map(({id, soundUrls, defines, previewUrl, ...meta}) => ({
+  id,...meta, files:soundUrls.map(url=>path.basename(url)), preview:soundUrls.indexOf(previewUrl),
+  keys:Object.entries(defines).map(([key,url])=>key+':'+soundUrls.indexOf(url)).join(',')
+}));
 const soundManifestCode = `// Auto-generated sound packs manifest - DO NOT EDIT DIRECTLY
 // Generated by scripts/build-sound-manifest.mjs
 
 export interface SoundPack {
   id: string;
   name: string;
-  category: 'Mechanical Switches' | 'Device Profiles' | 'Musical & Tonal' | 'Gaming & Digital' | 'Action & Impact' | 'Novelty & Fun';
+  category: 'Deep keys' | 'Balanced keys' | 'Bright keys' | 'Mechanical Switches' | 'Device Profiles' | 'Musical & Tonal' | 'Gaming & Digital' | 'Action & Impact' | 'Novelty & Fun';
   tags: string[];
   description: string;
   audioCount: number;
@@ -388,11 +412,32 @@ export interface SoundPack {
   defines: Record<string, string>; // Mechvibes scancode -> audio URL
 }
 
-export const SOUND_PACKS: SoundPack[] = ${JSON.stringify(soundPacks, null, 2)};
+const packs = ${JSON.stringify(compact,null,0).replaceAll('},{"id":','},\n{"id":')};
+export const SOUND_PACKS: SoundPack[] = packs.map(({files,preview,keys,...meta}) => {
+  let urls: string[], mapping: Record<string,string>;
+  return {
+    ...meta, category:meta.category as SoundPack['category'],
+    get soundUrls(): string[] {
+      return urls ??= files.map(file => '/media/keyboard/' + meta.id + '/' + file);
+    },
+    get previewUrl() { return this.soundUrls[preview]; },
+    get defines() {
+      if (!mapping) {
+        mapping = {};
+        for (const pair of keys ? keys.split(',') : []) {
+          const [key,index] = pair.split(':');
+          mapping[key] = this.soundUrls[Number(index)];
+        }
+      }
+      return mapping;
+    }
+  };
+});
 
 export const SOUND_CATEGORIES = [
   'All',
   'Mechanical Switches',
+  'Deep keys', 'Balanced keys', 'Bright keys',
   'Device Profiles',
   'Musical & Tonal',
   'Gaming & Digital',
@@ -448,7 +493,9 @@ for (const cat of ambientCategories) {
       description: 'Atmospheric ambient soundscape.'
     };
 
-    const categoryTitle = cat.charAt(0).toUpperCase() + cat.slice(1);
+    const categoryTitle = cat === 'noise' ? 'Noise' : cat==='animals' ? 'Animals'
+      : ['thunder','wind','droplets'].includes(baseKey) ? 'Weather'
+      : ['river','waves'].includes(baseKey) ? 'Water' : 'Outdoors';
 
     ambientTracks.push({
       id,
@@ -472,14 +519,14 @@ export interface AmbientTrack {
   key: string;
   name: string;
   icon: string;
-  category: 'Nature' | 'Animals' | 'Noise';
+  category: 'Outdoors' | 'Weather' | 'Water' | 'Animals' | 'Noise';
   description: string;
   url: string;
 }
 
 export const AMBIENT_TRACKS: AmbientTrack[] = ${JSON.stringify(ambientTracks, null, 2)};
 
-export const AMBIENT_CATEGORIES = ['All', 'Nature', 'Animals', 'Noise'] as const;
+export const AMBIENT_CATEGORIES = ['All', 'Weather', 'Water', 'Outdoors', 'Animals', 'Noise'] as const;
 `;
 
 fs.writeFileSync(ambientManifestFile, ambientManifestCode, 'utf8');

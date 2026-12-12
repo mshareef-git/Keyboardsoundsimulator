@@ -1,0 +1,147 @@
+@font-face{font-family:BigBlue;src:url('/fonts/BigBlueTerminal.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--font-sans:BigBlue,monospace;--accent-brand-red:#c8c8c8;--accent-red:#c8c8c8;--accent-green:#ddd;--accent-blue:#bbb;--accent-orange:#aaa}
+body{background:#080808!important;background-image:none!important;color:#c4c4c0;font-family:BigBlue,monospace}button,input,select,textarea{font-family:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #eee;outline-offset:5px}button svg{vertical-align:middle}
+.ascent-header,.ascent-footer{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:30px 24px;gap:20px}.ascent-brand{color:#eee;font-size:26px;letter-spacing:4px;text-decoration:none;line-height:1.2}.ascent-brand span{display:block;font-size:8px;letter-spacing:2.8px;color:#686868;margin-top:10px}.header-note{font-size:10px;color:#777}.quiet-button{border:0;background:none;color:#aaa;font-size:12px;padding:8px;line-height:1.3;border-radius:3px}.quiet-button:hover{color:#fff;background:#ffffff08}.ascent-header>.quiet-button{border:1px solid #333;border-radius:50%;width:28px;height:28px;padding:4px}
+main.container.app-workspace{max-width:1152px;width:calc(100% - 48px);padding:0 25px 23px;margin:8px auto 0;border:1px solid #383838;border-radius:23px;gap:0;display:block;overflow:hidden;background:#030303}
+.ascent-caption{font-family:BigBlue,monospace!important;font-size:8px!important;color:#777!important;bottom:20px!important}
+.typing-section{margin:0!important}.ascent-typing{padding:0;background:transparent}.ascent-typing .typing-target-area{border:0;border-top:1px solid #737373;border-bottom:1px solid #737373;border-radius:0;padding:13px 16px;min-height:62px;background:#030303;box-shadow:none}.ascent-typing .typing-prompt-display{font-family:var(--font-mono);font-size:18px;line-height:1.7;color:#777}.ascent-typing .typing-actions-bar{padding:10px 0 15px;margin:0;min-height:35px;display:flex;justify-content:space-between}.typing-hint,.session-meta{display:flex;align-items:center;gap:12px;font-size:9px;color:#686868}.session-meta{color:#bbb}.typing-hint.is-typing{opacity:.6}.session-meta .quiet-button{font-size:17px;padding:0 4px}
+.bottom-grid-section{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr)!important;gap:42px!important;align-items:center;margin:4px 0 0!important}.keyboard-grid-col,.settings-grid-col{min-width:0;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}.keyboard-stage-wrap{border:1px solid #353535!important;border-radius:12px!important;background:#080808!important;box-shadow:none!important;padding:12px!important;min-height:0!important}.keyboard-toolbar{display:flex;justify-content:space-between;padding:0 4px 10px;font-size:8px;letter-spacing:1px;color:#727272;border:0!important}.keyboard-scroll-wrap{padding:0!important;overflow-x:auto}#keyboard-container{display:flex;justify-content:center;min-height:0!important;padding:0!important}.kbsim-case{background:transparent!important;box-shadow:none!important;border:0!important}.kbsim-key-body,.kbsim-key-surface,.kbsim-key-surface{background:#111!important;box-shadow:none!important;border:1px solid #333!important;border-radius:3px!important}.kbsim-keylegends{color:#9c9c96!important;font-family:BigBlue,monospace!important}.kbsim-keycap.pressed .kbsim-key-body,.kbsim-keycap.pressed .kbsim-key-surface,.kbsim-keycap.is-pressed .kbsim-key-body{background:#c6c6ba!important}.kbsim-keycap.pressed .kbsim-keylegends{color:#080808!important}.kbsim-sublegend{display:none}.kbsim-legend{font-size:10px!important}
+.ascent-controls{padding:0 3px}.control-heading{display:flex;justify-content:space-between;align-items:center;color:#666;font-size:8px;letter-spacing:1px;margin-bottom:8px}.control-heading .quiet-button{font-size:21px}.selection-row{width:100%;display:flex;align-items:center;gap:14px;padding:12px 0;background:none;border:0;border-bottom:1px solid #252525;text-align:left;color:#ccc;font-size:11px}.selection-label{font-size:8px;color:#727272;min-width:72px}.selection-row>span:nth-child(2){flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.selection-row>span:last-child{color:#777}.selection-row:hover{color:white}.ambient-selection{display:flex;align-items:center;gap:10px}.ambient-selection>.selection-row{min-width:0}.ambient-selection>.quiet-button{border:1px solid #333;white-space:nowrap;font-size:9px}.ambient-selection svg{width:10px;height:10px}.control-foot{display:flex;align-items:center;justify-content:space-between;margin-top:15px;gap:12px}.control-foot .quiet-button{padding-left:0;font-size:10px}.control-foot>span{color:#555;font-size:8px}.ascent-footer{font-size:8px;color:#555;letter-spacing:1px;padding-top:22px}.ascent-footer>span:last-child{letter-spacing:0}
+.modal-content{font-family:BigBlue,monospace;background:#0b0b0b!important;border:1px solid #444!important;box-shadow:0 24px 120px #000}.modal-overlay{backdrop-filter:blur(5px);background:#000b}.modal-title,.modal-header h2{font-size:18px;font-weight:400}.ascent-settings-content{max-width:440px}.settings-body{padding:24px}.settings-body p{font-size:11px;color:#888;line-height:1.8}.settings-body .timer-pills-wrap{margin:20px 0 30px}.timer-pill-btn{font-family:BigBlue,monospace}.settings-volume{display:flex;align-items:center;gap:16px;font-size:11px}.settings-volume input{width:100%;min-width:0;accent-color:#ccc}.settings-hint{margin-top:25px!important;color:#666!important}.studio-card,.studio-add-badge.active,.studio-waveform-wrap.active{filter:grayscale(1)}.studio-card-name{font-family:BigBlue,monospace}.results-modal-content{max-width:620px}.results-chart-section,.results-insights-grid,.results-tier-banner{display:none}.zen-overlay{background:#080808!important}.zen-prompt-display,.zen-freeform-box{font-family:var(--font-mono)}
+@media(max-width:760px){.ascent-header{padding:22px 18px}.header-note{display:none}.ascent-brand{font-size:21px}main.container.app-workspace{width:calc(100% - 24px);padding:0 14px 18px;border-radius:16px}.bottom-grid-section{grid-template-columns:1fr!important;gap:20px!important}.keyboard-stage-wrap{max-width:520px;width:100%;margin:auto}.ascent-controls{padding:0 7px}.ascent-typing .typing-prompt-display{font-size:16px}.ascent-typing .typing-target-area{padding:10px 8px;min-height:52px}.ascent-footer{padding:20px 16px;font-size:7px}.ascent-caption{letter-spacing:1px!important;font-size:6px!important}.control-foot>span{font-size:8px}}
+
+.kbsim-keycap.is-pressed .kbsim-key-surface{background:#d0d0c5!important;border-color:#eee!important}.kbsim-keycap.is-pressed .kbsim-keylegends{color:#080808!important}.scorecard-visuals-grid,.tier-evaluation-card{display:none}.hero-val,.hero-unit,.hero-label,.hero-sub{font-family:BigBlue,monospace!important}.ascent-settings-content .modal-header{padding:22px}.ascent-settings-content .timer-pill-btn{padding:9px 11px}
+body :is(button,select,input,label,h1,h2,h3,h4,p,span,div,a){font-family:BigBlue,monospace}.typing-prompt-display,.typing-prompt-display *,.zen-freeform-box,.zen-freeform-box *{font-family:var(--font-mono)!important}
+
+/* Keep compact key legends inside their caps at narrow widths. */
+.kbsim-keylegends{padding:1px!important;align-items:center;justify-content:center}.kbsim-legend{line-height:1!important;font-weight:400!important}.kbsim-key-surface{inset:1px!important}.kbsim-key-body{border:0!important}.keyboard-scroll-wrap{min-height:0!important}.control-heading .quiet-button{color:#999}.results-hero-card.primary{border-color:#555!important;background:#141414!important}.results-hero-card .hero-val{color:#eee!important}
+@media(max-width:480px){.kbsim-legend{font-size:8px!important}.keyboard-stage-wrap{padding:10px!important}.selection-label{min-width:62px}.selection-row{gap:8px;font-size:10px}}
+/* Unified larger terminal interface; no visual keyboard. */
+:root{--font-mono:BigBlue,monospace;--font-sans:BigBlue,monospace}
+.ascent-header,.ascent-footer{max-width:1280px}.ascent-brand{font-size:32px}.ascent-brand span{font-size:11px}.header-note{font-size:13px}.ascent-footer{font-size:11px}main.container.app-workspace{max-width:1232px;width:calc(100% - 48px);padding-bottom:24px}.ascent-caption{font-size:11px!important}.ascent-typing .typing-prompt-display{font-size:22px!important;line-height:1.8}.ascent-typing .typing-target-area{min-height:82px;padding:15px 18px}.typing-hint,.session-meta{font-size:12px}.quiet-button{font-size:14px;padding:10px}.bottom-grid-section{display:block!important;margin-top:10px!important}.ascent-controls{display:grid;grid-template-columns:1fr 1fr;column-gap:38px;align-items:center}.control-heading{grid-column:1/-1;font-size:11px;margin:0}.selection-row{font-size:15px;padding:18px 0}.selection-label{font-size:11px;min-width:90px}.control-foot{grid-column:1/-1;margin-top:18px}.control-foot .quiet-button{font-size:14px}.control-foot>span{font-size:11px}.ambient-selection>.quiet-button{font-size:12px;padding:12px}.ascent-settings-content{max-width:560px}.settings-body{padding:30px}.settings-body p{font-size:14px;line-height:1.8}.settings-volume{font-size:15px}.settings-body .timer-pills-wrap{display:flex;flex-wrap:wrap;gap:10px}.ascent-settings-content .timer-pill-btn{font-size:15px;padding:12px 16px}.modal-overlay{z-index:1000!important;padding:24px}.modal-content{max-height:88dvh;border-radius:14px!important}.modal-header h2,.modal-title{font-size:24px}.studio-sound-modal-content{width:min(920px,95vw)!important;max-width:920px!important;display:flex;flex-direction:column;background:#090909!important}.sound-studio-header{padding:34px 32px 22px!important;background:none!important;border-bottom:1px solid #333}.library-eyebrow{font-size:11px;letter-spacing:2px;color:#888}.studio-hero-title{font:26px/1.4 BigBlue,monospace!important;letter-spacing:0!important;color:#eee!important;margin:18px 0 12px!important;max-width:none!important}.studio-hero-subtitle{font-size:13px!important;line-height:1.7;color:#888!important;max-width:none!important}.studio-filter-row{display:flex;flex-direction:column;align-items:stretch!important;gap:18px!important;margin-top:24px!important}.search-input-wrap{width:100%;max-width:none!important}.search-input{font-size:15px!important;padding:15px 18px 15px 40px!important;background:#111!important;border-color:#444!important}.modal-tabs{display:flex;flex-wrap:wrap;gap:8px!important}.modal-tab-btn{font:12px BigBlue,monospace!important;padding:9px 12px!important;border:1px solid #333!important;border-radius:4px!important;color:#aaa!important;background:transparent!important}.modal-tab-btn.active{background:#ddd!important;color:#111!important;border-color:#ddd!important}.sound-studio-body{padding:18px 26px 26px!important;overflow-y:auto;min-height:0}.studio-switch-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.studio-card{min-height:100px!important;padding:16px!important;border:1px solid #292929!important;border-radius:6px!important;background:#101010!important;box-shadow:none!important;transition:border-color .15s!important}.studio-card:hover{border-color:#aaa!important;transform:none!important}.studio-card.is-selected{border-color:#ddd!important;background:#1a1a1a!important}.studio-card-name{font-size:15px!important;line-height:1.5!important;color:#ddd!important}.studio-card-cat,.studio-card-tags{font-size:11px!important;color:#888!important}.studio-card-header{margin-bottom:8px!important}.studio-add-badge{width:22px!important;height:22px!important}.studio-waveform-wrap{display:none!important}.modal-close-btn{top:18px!important;right:18px!important;z-index:2}.modal-body,.results-subtitle{font-size:14px}.hero-label,.hero-sub{font-size:12px!important}.hero-val{font-size:32px!important}
+body.zen-active{overflow:hidden}.zen-overlay{position:fixed!important;inset:0!important;z-index:900!important;padding:28px 36px!important;display:none!important;overflow-y:auto!important}.zen-overlay.active{display:flex!important;flex-direction:column!important}.zen-top-bar{width:min(1200px,100%);margin:0 auto 24px;display:flex;align-items:center;justify-content:space-between;position:static!important;color:#888;font-size:13px}.zen-center-area{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;display:block!important}.zen-center-area #zen-ascent-mount{width:100%!important}.zen-freeform-box{display:block!important;width:100%;max-height:180px;min-height:110px!important;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;font:22px/1.8 BigBlue,monospace!important;padding:22px 16px;border-top:1px solid #555;border-bottom:1px solid #555;outline:none}.zen-typed-stream{font:inherit!important}.zen-note{text-align:center;color:#666;font-size:12px;margin:22px}.zen-placeholder{color:#777!important;font-size:inherit!important}.zen-caret-cursor{display:inline-block;width:2px;height:1.1em;background:#ddd;vertical-align:middle}
+@media(max-width:650px){main.container.app-workspace{width:calc(100% - 20px)}.ascent-controls{grid-template-columns:1fr}.ascent-typing .typing-prompt-display{font-size:18px!important}.ascent-brand{font-size:26px}.typing-hint{font-size:10px}.selection-row{font-size:13px}.selection-label{font-size:10px}.control-foot>span{display:none}.ascent-footer{font-size:9px}.ascent-caption{font-size:7px!important}.modal-overlay{padding:10px}.sound-studio-header{padding:26px 20px 18px!important}.studio-hero-title{font-size:21px!important}.sound-studio-body{padding:14px!important}.studio-switch-grid{grid-template-columns:1fr!important}.zen-overlay{padding:18px 12px!important}.zen-top-bar{font-size:10px;gap:8px}.zen-actions .quiet-button{font-size:11px}.zen-freeform-box{font-size:18px!important}.settings-body{padding:22px}.settings-volume{gap:10px}}
+textarea.zen-freeform-box{resize:none;background:#080808;color:#ddd;border-left:0;border-right:0;border-radius:0;font-family:BigBlue,monospace!important;height:160px;caret-color:#eee}.settings-body .quiet-button{border:1px solid #444}.studio-card:focus-visible{outline:2px solid #ddd;outline-offset:2px}
+
+.zen-overlay.active{justify-content:flex-start!important;gap:20px}.zen-top-bar{flex-shrink:0}.zen-note{margin:20px auto!important}
+
+/* Full-screen game composition */
+html,body{margin:0;min-height:100%;background:#030303!important}
+body{overflow-x:hidden}
+main.container.app-workspace{position:relative;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 38px!important;border:0!important;border-radius:0!important;background:#030303!important;overflow:visible!important}
+
+
+
+.typing-section{width:min(1180px,calc(100% - 48px));margin:-1px auto 0!important;position:relative;z-index:2;background:#030303}
+.ascent-typing .typing-target-area{min-height:86px!important;padding:17px 20px!important;border-color:#4b4b4b!important;background:#030303!important}
+.ascent-typing .typing-prompt-display{font-size:23px!important}
+.ascent-typing .typing-actions-bar{padding:12px 2px 10px!important}
+.bottom-grid-section{width:min(1120px,calc(100% - 48px));margin:8px auto 0!important}
+.settings-grid-col{width:100%}
+
+/* A single rail keeps mode and audio controls together below the prompt. */
+.ascent-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 42px);
+  padding: 14px 0;
+}
+.control-tile, .tile-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  color: #ddd;
+}
+.control-tile { min-height: 56px; padding: 8px 12px; background: transparent; border: 0; }
+button.control-tile:hover, .ambience-tile:focus-within, .ambience-tile:hover { background: #1b1b1b; }
+.control-icon { display:grid; place-items:center; flex:none; width:32px; height:32px; color:#bbb; border:1px solid #484848; transform:rotate(45deg) scale(.78); }
+.control-icon svg { width:24px; height:24px; transform:rotate(-45deg); }
+.control-copy { display: grid; min-width: 0; gap: 4px; }
+.control-copy small { font-size: 16px; color: #eee; }
+.control-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color:#aaa; font-weight: normal; }
+.control-arrow { margin-left: auto; color: #888; }
+.tile-main { flex: 1; align-self: stretch; background: transparent; padding: 0; }
+.tile-play { background: transparent; border: 1px solid #555; color: #ddd; padding: 8px; font-size: 10px; }
+.tile-play:hover { background: #ddd; color: #111; }
+/* Libraries and settings use the same black terminal language as the game. */
+.modal-overlay{background:#000d!important;backdrop-filter:blur(10px)!important}
+.studio-sound-modal-content,.ascent-settings-content{border-color:#555!important;background:#070707!important;box-shadow:0 30px 120px #000!important}
+.sound-studio-header{background:#070707!important}
+.studio-card{background:#0c0c0c!important;border-color:#333!important}
+.studio-card:hover{background:#151515!important;border-color:#aaa!important}
+.studio-card.is-selected{background:#e1e1dc!important;color:#090909!important}
+.studio-card.is-selected :is(.studio-card-name,.studio-card-cat,.studio-card-tags){color:#090909!important}
+.ascent-settings-content .modal-header{border-bottom:1px solid #333!important}
+.settings-volume{padding:18px 0;border-top:1px solid #282828;border-bottom:1px solid #282828}
+
+@media(max-width:760px){
+  
+  .typing-section,.bottom-grid-section{width:calc(100% - 24px)}
+  .ascent-typing .typing-target-area{min-height:70px!important;padding:12px!important}
+  .ascent-typing .typing-prompt-display{font-size:18px!important}
+  .ascent-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .control-tile{min-height:68px;padding:11px 13px}
+  .control-icon{width:32px;height:32px;font-size:16px}
+  .control-copy strong{font-size:12px}.control-copy small{font-size:14px}
+  
+}
+
+#typing-prompt-display .prompt-char { transition: none; }
+#typing-prompt-display .char-current {
+  background: #fff;
+  color: #080808;
+}
+#typing-prompt-display .char-current::before { content: none; }
+#typing-prompt-display .char-incorrect {
+  color: #ff7373;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.typing-section, .bottom-grid-section { width: min(1120px, calc(100% - 32px)); }
+#zen-mode-overlay { padding: 0 0 16px !important; gap: 0; }
+#zen-mode-overlay .zen-freeform-box, .zen-bottom-bar {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+#zen-mode-overlay .zen-freeform-box {
+  flex: 0 0 auto;
+  height: clamp(84px, 15dvh, 160px);
+  min-height: 84px !important;
+  padding: 12px;
+  user-select: text;
+}
+.zen-bottom-bar { display: flex; align-items: center; justify-content: space-between; color: #aaa; font-size: 13px; }
+@media (max-width: 420px) {
+  .control-tile { padding: 8px; gap: 6px; }
+  .tile-main { gap: 6px; }
+  .control-arrow { display: none; }
+}
+
+#typing-target-box { position: relative; }
+#story-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+#typing-target-box:focus-within { border-color: #aaa !important; }
+
+#typing-target-box, #zen-mode-overlay .zen-freeform-box { border-top: 0; }
+#zen-ascent-mount { --scene-floor: #080808; }
+
+.ascent-readout { width:min(360px, 100%); background:#101010; border:1px solid #434340; padding:22px; color:#dddcd5; }
+.ascent-readout header, .ascent-readout dl { display:flex; justify-content:space-between; align-items:center; }
+.ascent-readout header h2, #ascent-settings .modal-header h2 { font-size:19px; font-weight:400; margin:0; color:#deded8; }
+.ascent-readout dl { justify-content:flex-start; gap:36px; margin:18px 0; padding:18px 0; border-block:1px solid #333; }
+.ascent-readout dt { font-size:12px; color:#aaa; }
+.ascent-readout dd { margin:5px 0 0; font-size:20px; }
+.ascent-readout #btn-results-try-again { padding:10px 0; color:#deded8; }
+#ascent-settings .modal-header { background:#191919; }
+#ascent-settings .modal-content { border-radius:0!important; }
+.game-back {position:absolute;top:16px;left:22px;z-index:5;color:white;background:#000c;padding:8px 12px;text-decoration:none}

@@ -1,0 +1,15 @@
+<div class="ascent-typing" id="typing-session-card">
+  <div class="typing-target-area" id="typing-target-box">
+    <input id="story-input" type="text" aria-label="Type the story of Sisyphus" aria-describedby="typing-prompt-display" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <div class="typing-prompt-display" id="typing-prompt-display"></div>
+  </div>
+  <div class="typing-actions-bar"><div class="typing-hint" id="typing-status-hint"><span>type to push</span><span>·</span><span>tab to begin again</span></div><div class="session-meta"><span id="timer-countdown-badge">30s</span><button id="btn-restart-typing" class="quiet-button" aria-label="Restart story">↻</button></div></div>
+</div>
+
+<div class="modal-overlay" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="results-dialog-title">
+  <section class="ascent-readout">
+    <header><h2 id="results-dialog-title">At the foot of the hill</h2><button class="quiet-button modal-close-trigger" aria-label="Close results">×</button></header>
+    <dl><div><dt>Speed</dt><dd><span id="results-wpm"></span> wpm</dd></div><div><dt>Accuracy</dt><dd id="results-accuracy"></dd></div></dl>
+    <button type="button" class="quiet-button" id="btn-results-try-again">Begin again ↻</button>
+  </section>
+</div>

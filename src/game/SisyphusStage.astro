@@ -1,0 +1,36 @@
+<section id="sisyphus-stage" aria-label="Sisyphus and the eternal ascent">
+  <canvas id="typing-sisyphus" role="img" aria-label="Sisyphus pushes a stone uphill as you type, struggles during pauses, and descends when the test ends"></canvas>
+  <span id="ascent-status" class="sr-only" aria-live="polite">idle</span>
+</section>
+<style>
+  section {
+    position: relative;
+    overflow: hidden;
+    width: min(116rem, calc(100% - 1rem));
+    height: clamp(250px, calc(34dvh + 178px), 660px);
+    margin: 0 auto;
+    background: var(--scene-floor, #030303);
+  }
+  canvas { position: absolute; inset: 4px; display: block; width: calc(100% - 8px); height: calc(100% - 8px); }
+  section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid #676763;
+    mask-image: linear-gradient(103deg, #000 8%, transparent 8.1% 8.45%, #000 8.55% 69%, transparent 69.1% 69.4%, #000 69.5%);
+    pointer-events: none;
+  }
+  section::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(9%, 3rem);
+    background: linear-gradient(to bottom, transparent, var(--scene-floor, #030303));
+    pointer-events: none;
+  }
+  @media (max-width: 650px) {
+    section { height: auto; aspect-ratio: 16 / 9; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>

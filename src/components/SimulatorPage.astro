@@ -5,7 +5,7 @@ import TypingPanel from './TypingPanel.astro';
 import ConfigPanel from './ConfigPanel.astro';
 import KeyboardStage from './KeyboardStage.astro';
 import SoundBrowserModal from './SoundBrowserModal.astro';
-import AmbientModal from './AmbientModal.astro';
+
 import HelpModal from './HelpModal.astro';
 import ZenMode from './ZenMode.astro';
 import { translations, locales, localePath, type Locale } from '../i18n/content';
@@ -14,10 +14,8 @@ const copy = translations[lang];
 ---
 
 <Layout lang={lang}>
-<nav class="container" aria-label="Languages" style="padding-block:12px;display:flex;flex-wrap:wrap;gap:12px">{locales.map(code => <a href={localePath(code)} hreflang={code} lang={code}>{translations[code].name}</a>)}</nav>
-<section class="container" style="padding-block:20px"><h1>{copy.title}</h1><p>{copy.description}</p><p>{copy.steps}</p><p>{copy.note}</p></section>
   <!-- Top App Header -->
-  <Header />
+  <Header title={copy.title} />
 
   <!-- Main Tool Workspace -->
   <main class="container app-workspace" lang="en">
@@ -27,13 +25,23 @@ const copy = translations[lang];
     </section>
 
     <!-- Bottom Row: Keyboard Block on Left, Resizer Splitter, Setting Block on Right -->
-    <section class="bottom-grid-section" id="bottom-grid-section" aria-label="Virtual Keyboard and Configuration Settings">
+    <section
+      class="bottom-grid-section"
+      id="bottom-grid-section"
+      aria-label="Virtual Keyboard and Configuration Settings"
+    >
       <div class="keyboard-grid-col" id="keyboard-grid-col">
         <KeyboardStage />
       </div>
-      
+
       <!-- Interactive Column Resizer Splitter Handle -->
-      <div class="col-resizer-bar" id="col-resizer-bar" title="Drag to resize Keyboard and Studio columns" role="separator" aria-orientation="vertical">
+      <div
+        class="col-resizer-bar"
+        id="col-resizer-bar"
+        title="Drag to resize Keyboard and Studio columns"
+        role="separator"
+        aria-orientation="vertical"
+      >
         <div class="resizer-handle-grip"></div>
       </div>
 
@@ -42,17 +50,28 @@ const copy = translations[lang];
       </div>
     </section>
 
-    <!-- Editorial SEO Guide, Sound Profiles & FAQ -->
-    
+    {lang !== 'en' && (
+      <section class="locale-guide" lang={lang}>
+        <p>{copy.description}</p>
+        <p>{copy.steps}</p>
+        <p>{copy.note}</p>
+      </section>
+    )}
+    <nav class="locale-links" aria-label="Languages">
+      {locales.map((code) => (
+        <a href={localePath(code)} hreflang={code} lang={code}>
+          {translations[code].name}
+        </a>
+      ))}
+    </nav>
   </main>
 
   <!-- Modals -->
   <SoundBrowserModal />
-  <AmbientModal />
+
   <HelpModal />
   <ZenMode />
 
   <!-- Application Client Controller -->
   <script src="../scripts/app.ts"></script>
 </Layout>
-

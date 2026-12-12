@@ -1,0 +1,572 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  Keyboard,
+  ArrowUpRight,
+  ArrowRight,
+  CirclePlay,
+  AudioLines,
+  Plus,
+  CirclePause,
+  Trees,
+  CloudRain,
+  Waves,
+  Flame,
+} from '@lucide/astro';
+import { getImage } from 'astro:assets';
+import Mascot from '../components/Mascot.astro';
+import backdrop from '../../THINGS/backgound/backgroundstyle.png';
+import icy from '../../THINGS/backgound/Icy Blue-Gray Gradient with Warm Glow.png';
+import peaks from '../../THINGS/Sisyphus Beneath the Misty Peaks.png';
+import { SOUND_PACKS } from '../data/sound-packs.generated';
+import { AMBIENT_TRACKS } from '../data/ambient-tracks';
+import { KEY_PRESETS } from '../data/keyboards';
+const image = await getImage({ src: backdrop, width: 1600, format: 'webp', quality: 88 });
+const sky = await getImage({ src: icy, width: 1300, format: 'webp', quality: 85 });
+const scene = await getImage({ src: peaks, width: 1152, format: 'webp', quality: 86 });
+const switches = [
+  ['blue', '#327ac8'],
+  ['brown', '#ac6b4c'],
+  ['red', '#e4162f'],
+].map(([key, color]) => {
+  const pack = SOUND_PACKS.find((p) => p.id === 'cherrymx-' + key + '-pbt')!;
+  return { pack, name: pack.name.split(' (')[0], color };
+});
+const loops = [
+  ['droplets', 'Rain', CloudRain],
+  ['waves', 'Ocean', Waves],
+  ['campfire', 'Campfire', Flame],
+  ['jungle', 'Jungle', Trees],
+] as const;
+const faq = [
+  [
+    'How do I test keyboard sounds online?',
+    'Open the simulator, choose a sound name and type on your keyboard or tap the virtual keys. Select the waveform to layer in an ambient track. The speaker controls both sounds.',
+  ],
+  [
+    'Can I use Keyloom as a Mechvibes alternative?',
+    'For typing in a browser tab, yes. Keyloom plays samples on this page. If you want sound in other apps while Keyloom is in the background, you’ll need a system-wide tool.',
+  ],
+  [
+    'Which switch sounds the deepest?',
+    'Start with Deep Thocky Keycaps, then compare Cherry MX Black at the same volume. The keyboard case, keycaps and recording setup all affect pitch. A recording can help you compare sounds, but it can’t reproduce the force or feel of a switch.',
+  ],
+  [
+    'What changes when I switch keyboard layouts?',
+    'The virtual keys change size and position. Choose a compact 60%, 65% or 75% board, a tenkeyless board, or a full-size layout. Your sound stays the same until you choose another pack.',
+  ],
+  [
+    'How does the typing test score my run?',
+    'Choose 15, 30 or 60 seconds. Your first keystroke starts the clock. Net words per minute is the number of correct characters left in your text divided by five and then by minutes elapsed. Accuracy is the percentage of character attempts you got right. Corrected mistakes still count as attempts.',
+  ],
+  [
+    'Do I need an account?',
+    'No. Your browser stores your sound choices and recent scores locally. Clearing site data removes them.',
+  ],
+];
+---
+
+<Layout page="home">
+  <main class="home" style={`--backdrop:url("${image.src}")`}>
+    <section class="landing">
+      <header>
+        <strong>
+          <Keyboard size={31} /> Keyloom
+        </strong>
+        <nav>
+          <a href="#faq">FAQ</a>
+          <a
+            href="https://github.com/mshareef-git/Keyboardsoundsimulator"
+            aria-label="Keyloom on GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+              <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.3-5.3-1.29-5.3-5.75 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.08.75.82 1.2 1.85 1.2 3.12 0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z" />
+            </svg>
+          </a>
+        </nav>
+      </header>
+      <div class="hero-body">
+        <div>
+          <h1>Online keyboard sound simulator</h1>
+          <div class="wordmark">Keyloom</div>
+        </div>
+        <aside>
+          <strong>
+            <AudioLines size={20} /> Sound check
+          </strong>
+          {switches.map(({ pack, name, color }) => (
+            <button data-sample={pack.defines['30'] || pack.previewUrl} aria-label={'Play ' + name}>
+              <i style={{ background: color }}></i>
+              {name}
+              <CirclePlay size={21} />
+            </button>
+          ))}
+        </aside>
+      </div>
+      <footer>
+        <span>
+          {SOUND_PACKS.length} sound packs · {AMBIENT_TRACKS.length} ambient loops · {KEY_PRESETS.length}{' '}
+          layouts
+        </span>
+        <a class="pill" href="/">
+          Open simulator <ArrowUpRight />
+        </a>
+      </footer>
+    </section>
+    <div class="content">
+      <p class="intro">
+        Your keyboard, your sound. <span>Choose a sharp click or a deep thock, add a little rain, and </span>
+        <mark>settle into your rhythm.</mark>
+      </p>
+      <section id="sound-test">
+        <h2>
+          Keyboard sound test{' '}
+          <span class="buddy">
+            <Mascot />
+          </span>
+        </h2>
+        <p>Pick a switch and type a few words. Add a background sound to hear them together.</p>
+        <div class="test-pad">
+          <div class="test-controls" role="group" aria-label="Keyboard switches">
+            {switches.map(({ pack, name, color }) => (
+              <button
+                data-key-sample={pack.defines['30']}
+                data-space={pack.defines['57']}
+                data-id={pack.id}
+                aria-pressed={pack.id === 'cherrymx-brown-pbt'}
+              >
+                <i style={{ background: color }}></i>
+                {name}
+              </button>
+            ))}
+          </div>
+          <textarea
+            id="test-text"
+            rows="3"
+            spellcheck="false"
+            placeholder="Start typing here…"
+            aria-label="Try keyboard sounds"
+          ></textarea>
+          <div class="test-controls" role="group" aria-label="Ambient loops">
+            {loops.map(([key, label, Icon]) => (
+              <button data-loop={AMBIENT_TRACKS.find((t) => t.key === key)!.url} aria-pressed="false">
+                <Icon size={20} />
+                {label}
+                <CirclePlay size={17} />
+                <CirclePause size={17} />
+              </button>
+            ))}
+          </div>
+          <p id="audio-notice" role="status"></p>
+        </div>
+        <div class="test-links">
+          <a id="use-switch" class="catalog" href="/?sound=cherrymx-brown-pbt">
+            Try in simulator <ArrowUpRight size={20} />
+          </a>
+          <a class="catalog" href="/sounds/">
+            Explore all {SOUND_PACKS.length} sounds <ArrowRight size={20} />
+          </a>
+        </div>
+      </section>
+      <section class="climb" style={`--sky:url("${sky.src}")`}>
+        <div>
+          <strong>Sisyphus typing game</strong>
+          <h2>Type your way uphill.</h2>
+          <p>Each keystroke moves the boulder up the mountain. Pause too long and it rolls back down.</p>
+          <a class="pill" href="/game/">
+            Play the game <ArrowRight />
+          </a>
+        </div>
+        <img
+          src={scene.src}
+          width={scene.attributes.width}
+          height={scene.attributes.height}
+          loading="lazy"
+          alt="Sisyphus pushing a boulder up a mountain beneath misty peaks"
+        />
+      </section>
+      <section id="faq">
+        <h2>Frequently asked questions</h2>
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>
+              {q}
+              <Plus />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+      <footer>
+        <strong>
+          <Keyboard /> Keyloom
+        </strong>
+        <a href="/">
+          Open simulator <ArrowRight />
+        </a>
+      </footer>
+    </div>
+  </main>
+</Layout>
+<script src="../scripts/audition.ts"></script>
+<script src="../scripts/home-test.ts"></script>
+<style>
+  .home {
+    background: white;
+    color: #101012;
+    padding: clamp(8px, 1.3vw, 24px);
+    font: 400 17px/1.35 var(--font-sans);
+    letter-spacing: -0.022em;
+  }
+  .landing,
+  .climb {
+    background: #a5d3ca var(--backdrop) center/cover;
+    border-radius: clamp(22px, 3vw, 56px);
+  }
+  .landing {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100svh - clamp(16px, 2.6vw, 48px));
+    padding: clamp(18px, 2.8vw, 50px);
+    gap: 50px;
+  }
+  header,
+  footer,
+  .hero-body,
+  summary,
+  button,
+  nav,
+  a,
+  strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header strong,
+  footer strong {
+    font-size: 23px;
+    letter-spacing: -0.05em;
+  }
+  nav,
+  .pill {
+    background: white;
+    padding: 15px 24px;
+    border-radius: 60px;
+    gap: 26px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  a,
+  button {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  a:hover,
+  button:hover,
+  .listening {
+    color: #b21929;
+  }
+  h1 {
+    font-size: clamp(20px, 2.35vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+  .wordmark {
+    font-size: 14.45vw;
+    letter-spacing: -0.075em;
+    font-weight: 650;
+    line-height: 0.97;
+    margin-left: -0.055em;
+  }
+  aside {
+    background: #fffc;
+    border-radius: 23px;
+    padding: 18px 22px;
+    width: clamp(260px, 25vw, 420px);
+    box-shadow: 0 14px 48px #183a5012;
+  }
+  aside strong {
+    font-size: 15px;
+    justify-content: start;
+    padding-bottom: 16px;
+  }
+  aside strong :global(svg) {
+    color: #d71921;
+  }
+  button {
+    background: none;
+    border: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  aside button {
+    padding: 16px 0;
+    width: 100%;
+    border-top: 1px solid #0002;
+  }
+  aside button :global(svg) {
+    margin-left: auto;
+  }
+  aside i,
+  .test-controls i {
+    width: 12px;
+    height: 12px;
+    border-radius: 100%;
+  }
+  .landing footer {
+    color: white;
+    border-top: 1px solid #fff5;
+    padding-top: 24px;
+  }
+  .pill {
+    color: #101012;
+    gap: 32px;
+    width: fit-content;
+  }
+  .content {
+    max-width: 1340px;
+    margin: auto;
+    padding: 0 5vw;
+  }
+  .intro,
+  h2 {
+    font-size: clamp(36px, 5.1vw, 88px);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.065em;
+  }
+  .intro,
+  .content section {
+    margin: clamp(85px, 12vw, 220px) auto;
+  }
+  .intro span,
+  #sound-test > p,
+  details p {
+    color: #65656a;
+  }
+  mark {
+    background: #e6f2a9;
+    border-radius: 0.1em;
+    padding: 0 0.07em;
+    color: inherit;
+  }
+  h2 {
+    margin-bottom: 25px;
+  }
+  #sound-test > p {
+    margin-bottom: 38px;
+  }
+  details,
+  .content footer {
+    border-top: 1px solid #0002;
+    padding: 26px 0;
+  }
+  summary {
+    font-size: clamp(19px, 2.1vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    justify-content: start;
+  }
+  .climb p,
+  details p {
+    margin-top: 10px;
+    max-width: 680px;
+  }
+  #sound-test h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.22em;
+    font-size: clamp(23px, min(8.4vw, 5.1vw + 12px), 80px);
+  }
+  .buddy {
+    display: inline-flex;
+    vertical-align: middle;
+    color: #d71921;
+    --bg-card: white;
+  }
+  .buddy :global(svg) {
+    height: 1em;
+    width: 1em;
+  }
+  .test-pad {
+    border-radius: 26px;
+    background: #f4f4f5;
+    padding: clamp(12px, 2vw, 26px);
+  }
+  .test-controls,
+  .test-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .test-controls button,
+  .catalog {
+    border-radius: 40px;
+    background: white;
+    padding: 12px 18px;
+    font-size: 16px;
+  }
+  .test-controls button[aria-pressed='true'],
+  #use-switch {
+    background: #161616;
+    color: white;
+  }
+  [data-loop][aria-pressed='false'] :global(svg:last-child),
+  [data-loop][aria-pressed='true'] :global(svg:nth-of-type(2)) {
+    display: none;
+  }
+  #test-text {
+    display: block;
+    width: 100%;
+    padding: 20px;
+    resize: vertical;
+    margin: 18px 0;
+    background: white;
+    color: #161616;
+    font: 400 clamp(18px, 2vw, 26px)/1.6 var(--font-mono);
+    border: 0;
+    border-radius: 16px;
+  }
+  #audio-notice:not(:empty) {
+    margin-top: 12px;
+    color: #b21929;
+  }
+  .test-links {
+    margin-top: 18px;
+  }
+  .catalog {
+    background: #f4f4f5;
+  }
+  .climb {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #b5c7d6 var(--sky) center/cover;
+    padding: clamp(28px, 4vw, 64px);
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+  }
+  .climb img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 69%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 53% center;
+    z-index: -1;
+    mask-image: linear-gradient(to right, transparent, black 43%);
+  }
+  .climb div {
+    width: 43%;
+    color: white;
+    text-shadow: 0 1px 8px #14273a55;
+  }
+  .climb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, #1229409c, transparent 66%);
+    z-index: -1;
+  }
+  .climb h2 {
+    margin: 18px 0;
+    font-size: clamp(42px, 5.2vw, 80px);
+  }
+  .climb .pill {
+    margin: 32px 0 0;
+    text-shadow: none;
+  }
+  .climb p {
+    font-size: 19px;
+    line-height: 1.45;
+    max-width: 355px;
+  }
+  summary {
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary :global(svg) {
+    flex: none;
+  }
+  details[open] :global(svg) {
+    transform: rotate(45deg);
+  }
+  @media (max-width: 820px) {
+    .hero-body {
+      flex-direction: column;
+      align-items: start;
+      gap: 38px;
+    }
+    .wordmark {
+      font-size: 21vw;
+    }
+    aside {
+      width: min(100%, 370px);
+      align-self: end;
+    }
+    .landing footer {
+      flex-direction: column;
+      align-items: start;
+      font-size: 14px;
+    }
+    .landing footer .pill {
+      align-self: end;
+    }
+    nav {
+      gap: 12px;
+      font-size: 14px;
+      padding: 11px 14px;
+    }
+    header strong {
+      font-size: 18px;
+      gap: 5px;
+    }
+    .test-links .catalog {
+      flex: auto;
+      justify-content: center;
+    }
+    .climb {
+      display: block;
+      padding: 26px 22px 0;
+    }
+    .climb div {
+      width: 100%;
+    }
+    .climb h2 {
+      margin: 10px 0;
+    }
+    .climb img {
+      position: relative;
+      width: calc(100% + 44px);
+      display: block;
+      height: auto;
+      margin: -24px -22px 0;
+      mask-image: linear-gradient(to bottom, transparent, black 32%);
+    }
+    .climb::before {
+      background: linear-gradient(#142f47a6, transparent);
+    }
+    .climb .pill {
+      margin-top: 18px;
+    }
+    .test-controls button,
+    .catalog {
+      font-size: 14px;
+      padding: 10px 12px;
+      gap: 6px;
+    }
+    .test-controls {
+      gap: 6px;
+    }
+    .test-controls button {
+      flex: auto;
+      justify-content: center;
+    }
+  }
+</style>

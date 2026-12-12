@@ -6,7 +6,7 @@ export interface AmbientTrack {
   key: string;
   name: string;
   icon: string;
-  category: 'Nature' | 'Animals' | 'Noise';
+  category: 'Outdoors' | 'Weather' | 'Water' | 'Animals' | 'Noise';
   description: string;
   url: string;
 }
@@ -44,7 +44,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "campfire",
     "name": "Campfire Crackle",
     "icon": "",
-    "category": "Nature",
+    "category": "Outdoors",
     "description": "Warm embers and soft glowing wood crackles.",
     "url": "/media/ambient/nature/campfire.mp3"
   },
@@ -53,7 +53,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "droplets",
     "name": "Cave Rain Droplets",
     "icon": "",
-    "category": "Nature",
+    "category": "Weather",
     "description": "Rhythmic water droplets dripping in tranquility.",
     "url": "/media/ambient/nature/droplets.mp3"
   },
@@ -62,7 +62,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "jungle",
     "name": "Deep Tropical Jungle",
     "icon": "",
-    "category": "Nature",
+    "category": "Outdoors",
     "description": "Rich tropical canopy wildlife and distant foliage rustle.",
     "url": "/media/ambient/nature/jungle.mp3"
   },
@@ -71,7 +71,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "river",
     "name": "Gentle Flowing River",
     "icon": "",
-    "category": "Nature",
+    "category": "Water",
     "description": "Soothing mountain creek flowing over smooth stones.",
     "url": "/media/ambient/nature/river.mp3"
   },
@@ -80,7 +80,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "thunder",
     "name": "Distant Thunderstorm",
     "icon": "",
-    "category": "Nature",
+    "category": "Weather",
     "description": "Low rumbling thunder with continuous gentle rain.",
     "url": "/media/ambient/nature/thunder.mp3"
   },
@@ -89,7 +89,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "waves",
     "name": "Ocean Coastal Waves",
     "icon": "",
-    "category": "Nature",
+    "category": "Water",
     "description": "Calm rhythmic ocean surf rolling onto the beach.",
     "url": "/media/ambient/nature/waves.mp3"
   },
@@ -98,7 +98,7 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
     "key": "wind",
     "name": "Autumn Breeze & Wind",
     "icon": "",
-    "category": "Nature",
+    "category": "Weather",
     "description": "Soft howling wind through pine trees.",
     "url": "/media/ambient/nature/wind.mp3"
   },
@@ -131,4 +131,4 @@ export const AMBIENT_TRACKS: AmbientTrack[] = [
   }
 ];
 
-export const AMBIENT_CATEGORIES = ['All', 'Nature', 'Animals', 'Noise'] as const;
+export const AMBIENT_CATEGORIES = ['All', 'Weather', 'Water', 'Outdoors', 'Animals', 'Noise'] as const;

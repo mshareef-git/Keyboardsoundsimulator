@@ -1,57 +1,393 @@
 ---
-// Studio Switch Sound Browser Modal - Redesigned matching modern sound library layout
-import { SOUND_CATEGORIES } from '../data/sound-packs.generated';
+import {
+  ListMusic,
+  Search,
+  X,
+  LayoutGrid,
+  Waves,
+  CloudRain,
+  Volume1,
+  Volume2,
+  Volume,
+  Keyboard,
+  Laptop,
+  Music,
+  Gamepad2,
+  Zap,
+  Sparkles,
+  Trees,
+  PawPrint,
+  AudioLines,
+  ArrowDownAZ,
+  CirclePlay,
+  CirclePause,
+  Check,
+  Plus,
+} from '@lucide/astro';
+const filters = [
+  ['All', 'All sounds', LayoutGrid, 'both'],
+  ['Mechanical Switches', 'Switches', Keyboard, 'sound'],
+  ['Deep keys', 'Deep keys', Volume, 'sound'],
+  ['Balanced keys', 'Balanced keys', Volume1, 'sound'],
+  ['Bright keys', 'Bright keys', Volume2, 'sound'],
+  ['Device Profiles', 'Devices', Laptop, 'sound'],
+  ['Musical & Tonal', 'Musical', Music, 'sound'],
+  ['Gaming & Digital', 'Gaming', Gamepad2, 'sound'],
+  ['Action & Impact', 'Impact', Zap, 'sound'],
+  ['Novelty & Fun', 'Novelty', Sparkles, 'sound'],
+  ['Weather', 'Weather', CloudRain, 'ambient'],
+  ['Water', 'Water', Waves, 'ambient'],
+  ['Outdoors', 'Outdoors', Trees, 'ambient'],
+  ['Animals', 'Animals', PawPrint, 'ambient'],
+  ['Noise', 'Noise', AudioLines, 'ambient'],
+] as const;
 ---
 
-<div class="modal-overlay" id="sound-browser-modal" role="dialog" aria-modal="true" aria-labelledby="sound-modal-heading">
-  <div class="modal-content studio-sound-modal-content">
-    <!-- Close Button -->
-    <button type="button" class="btn btn-ghost btn-icon-sm modal-close-btn modal-close-trigger" aria-label="Close modal">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
+<dialog id="library" aria-labelledby="library-heading">
+  <header>
+    <ListMusic color="var(--accent-red)" size={23} />
+    <h2 id="library-heading">Sounds</h2>
+    <input
+      type="search"
+      id="sound-search-input"
+      placeholder="Search sounds"
+      aria-label="Search sounds"
+      hidden
+    />
+    <button id="show-search" aria-label="Search sounds">
+      <Search />
     </button>
-
-    <!-- Hero Banner Header -->
-    <div class="sound-studio-header">
-      <h2 class="studio-hero-title" id="sound-modal-heading">
-        Every switch has a voice. <span class="studio-hero-accent">Find yours.</span>
-      </h2>
-      <p class="studio-hero-subtitle">
-        42 studio-recorded switches, tuned soundscapes, and a live mix — built for people who type for the feeling of it.
-      </p>
-
-      <!-- Search & Filters -->
-      <div class="studio-filter-row">
-        <div class="search-input-wrap">
-          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input 
-            type="search" 
-            id="sound-search-input" 
-            class="search-input" 
-            placeholder="Search switches (e.g. Razer, Cherry MX, Box Jade, Thock)..." 
-            aria-label="Search sound packs"
-          />
-        </div>
-
-        <div class="modal-tabs" id="sound-categories-tabs" role="tablist">
-          <button type="button" class="modal-tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
-          {SOUND_CATEGORIES.map(cat => cat !== 'All' && (
-            <button type="button" class="modal-tab-btn" data-category={cat} role="tab" aria-selected="false">{cat}</button>
-          ))}
-        </div>
+    <button id="close-library" aria-label="Close library">
+      <X />
+    </button>
+  </header>
+  <div class="library-body">
+    <nav aria-label="Categories">
+      {filters.map(([value, label, Icon, kind]) => (
+        <button data-category={value} data-kind={kind}>
+          <Icon size={16} />
+          {label}
+        </button>
+      ))}
+    </nav>
+    <section>
+      <div class="library-tools">
+        <h3>All sounds</h3>
+        <button id="sort-library" aria-label="Sort descending">
+          <ArrowDownAZ size={17} />
+        </button>
       </div>
-    </div>
-
-    <!-- Scrollable Cards Grid -->
-    <div class="sound-studio-body">
-      <div class="studio-switch-grid" id="sound-packs-list" role="list">
-        <!-- Rendered dynamically by app.ts -->
+      <div class="scroll-area">
+        <div id="library-list" tabindex="0" aria-label="Sound previews"></div>
+        <input
+          id="scroll-sounds"
+          type="range"
+          aria-label="Scroll through sounds"
+          aria-orientation="vertical"
+          min="0"
+          max="1000"
+          value="0"
+        />
       </div>
-    </div>
+    </section>
   </div>
-</div>
+  <footer>
+    <button id="preview-current" aria-label="Preview sound">
+      <CirclePlay />
+      <CirclePause />
+    </button>
+    <div>
+      <strong></strong>
+      <small></small>
+    </div>
+    <div class="bars" aria-hidden="true">
+      {Array.from({ length: 60 }, (_, i) => (
+        <i style={'height:' + Math.round(7 + 92 * Math.abs(Math.cos(i / 8) * Math.sin(i * 4.42))) + '%'} />
+      ))}
+    </div>
+  </footer>
+  <template id="library-row">
+    <div class="sound-row">
+      <button class="choose">
+        <i></i>
+        <span>
+          <span></span>
+          <small></small>
+        </span>
+      </button>
+      <button class="preview">
+        <CirclePlay size={17} />
+        <CirclePause size={17} />
+      </button>
+      <button class="apply">
+        <Plus size={16} />
+        <Check size={16} />
+      </button>
+    </div>
+  </template>
+</dialog>
+<style is:global>
+  body:has(#library[open], .modal-overlay.open) {
+    overflow: hidden;
+  }
+  #library {
+    margin: auto;
+    padding: 0 18px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    width: min(890px, 96vw);
+    height: min(800px, 92dvh);
+    overflow: hidden;
+  }
+  #library[open] {
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  #library::backdrop {
+    background: #0009;
+    backdrop-filter: blur(5px);
+  }
+  #library :is(header, footer, .library-tools, button, .sound-row, .bars) {
+    display: flex;
+    align-items: center;
+  }
+  #library [hidden],
+  #library[data-kind='sound'] [data-kind='ambient'],
+  #library[data-kind='ambient'] [data-kind='sound'] {
+    display: none;
+  }
+  #library header {
+    min-height: 68px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 6px;
+  }
+  #library h2 {
+    margin-right: auto;
+    font-size: 21px;
+  }
+  #library input[type='search'] {
+    width: min(40%, 300px);
+    font: inherit;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: inherit;
+    background: var(--bg-canvas);
+  }
+  #library button {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    gap: 9px;
+    padding: 0;
+    min-width: 32px;
+    min-height: 34px;
+    justify-content: center;
+  }
+  #library button:hover,
+  #library .apply[aria-pressed='true'],
+  #library .preview[aria-pressed='true'] {
+    color: var(--accent-red);
+  }
+  .library-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .library-body nav,
+  .library-body section {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .library-body section {
+    flex: 1;
+  }
+  #library nav button {
+    padding: 9px 10px;
+    justify-content: start;
+    font-size: 14px;
+    min-height: 40px;
+    width: 148px;
+    border-radius: 9px;
+  }
+  #library nav button[aria-pressed='true'] {
+    background: var(--accent-subtle);
+  }
+  .library-tools {
+    justify-content: space-between;
+  }
+  .library-body section {
+    overflow: hidden;
+    min-width: 0;
+  }
+  #library .scroll-area {
+    display: flex;
+    gap: 6px;
+    min-height: 0;
+    flex: 1;
+  }
+  #library-list {
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+    flex: 1;
+    min-width: 0;
+  }
+  #library-list::-webkit-scrollbar {
+    display: none;
+  }
+  #scroll-sounds {
+    appearance: none;
+    writing-mode: vertical-lr;
+    direction: ltr;
+    height: 100%;
+    width: 22px;
+    flex: none;
+    cursor: grab;
+    touch-action: none;
+    background: linear-gradient(var(--accent-subtle), var(--accent-subtle)) center/6px 100% no-repeat;
+  }
+  #scroll-sounds:active {
+    cursor: grabbing;
+  }
+  #scroll-sounds::-webkit-slider-thumb {
+    appearance: none;
+    border: none;
+    background: var(--text-muted);
+    border-radius: 10px;
+    width: 11px;
+    height: clamp(44px, 10vh, 88px);
+  }
+  #scroll-sounds::-moz-range-thumb {
+    border: none;
+    background: var(--text-muted);
+    border-radius: 10px;
+    width: 11px;
+    height: clamp(44px, 10vh, 88px);
+  }
+  #library .sound-row:hover {
+    box-shadow: inset 0 0 0 1px var(--border-color);
+  }
+  #library .sound-row button:is(.preview, .apply) {
+    min-width: 40px;
+    min-height: 44px;
+  }
+  #library .sound-row {
+    border-radius: 11px;
+    margin-bottom: 9px;
+    background: var(--bg-canvas);
+    padding: 0 4px 0 12px;
+    cursor: pointer;
+  }
+  #library .sound-row:has(.apply[aria-pressed='true']) {
+    background: var(--accent-red-subtle);
+  }
+  #library .choose {
+    flex: 1;
+    justify-content: start;
+    text-align: left;
+    min-height: 70px;
+    padding: 9px 0;
+    line-height: 1.3;
+  }
+  #library small {
+    display: block;
+    font-size: 0.94em;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+  }
+  #library .choose i {
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  #library button:is(.apply, .preview, #preview-current)[aria-pressed='true'] svg:first-child,
+  #library button:is(.apply, .preview, #preview-current):not([aria-pressed='true']) svg:last-child {
+    display: none;
+  }
+  #library footer {
+    gap: 14px;
+    min-height: clamp(86px, 18vh, 165px);
+    border-top: 1px solid var(--border-color);
+  }
+  #library #preview-current {
+    background: var(--accent-primary);
+    color: var(--accent-primary-text);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex: none;
+  }
+  #library .bars {
+    flex: 1;
+    gap: 0.7%;
+    height: clamp(50px, 13vh, 124px);
+  }
+  #library .bars i {
+    flex: 1;
+    background: var(--accent-red);
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #library footer.auditioning i {
+      animation: audition 0.42s alternate infinite;
+    }
+    #library footer.auditioning i:nth-child(3n) {
+      animation-delay: -0.28s;
+    }
+    @keyframes audition {
+      to {
+        transform: scaleY(0.25);
+      }
+    }
+  }
+  @media (max-width: 640px) {
+    #library {
+      padding: 0 10px;
+    }
+    #library .library-body {
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0;
+    }
+    #library nav {
+      flex-direction: row;
+      flex: none;
+    }
+    #library nav button {
+      white-space: nowrap;
+      flex: none;
+      width: auto;
+      min-height: 38px;
+      padding: 7px;
+    }
+    #library .bars {
+      visibility: hidden;
+    }
+    #library footer {
+      font-size: 14px;
+    }
+    #library footer {
+      gap: 7px;
+    }
+    #library .choose {
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    #library h2 {
+      font-size: 16px;
+    }
+  }
+</style>

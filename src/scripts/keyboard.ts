@@ -97,7 +97,7 @@ export class KeyboardRenderer {
     
     let calculatedSize = Math.floor(availableW / layoutUnits);
     if (window.innerWidth <= 480) {
-      this.keySize = Math.max(18, Math.min(24, calculatedSize));
+      this.keySize = Math.max(24, calculatedSize);
     } else if (window.innerWidth <= 640) {
       this.keySize = Math.max(20, Math.min(26, calculatedSize));
     } else if (window.innerWidth <= 1024) {
@@ -211,7 +211,9 @@ export class KeyboardRenderer {
       
       const scancode = this.getScancodeForAnsi(keyData.class) || '57';
       let char: string | null = null;
-      if (keyData.legend && keyData.legend.length === 1) {
+      if (keyData.sublegend?.length === 1) {
+        char = keyData.sublegend;
+      } else if (keyData.legend && keyData.legend.length === 1) {
         char = keyData.legend.toLowerCase();
       } else if (keyData.class === 'SPACE') {
         char = ' ';

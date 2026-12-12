@@ -2,9 +2,9 @@ export const SITE = 'https://keyboardsoundsimulator.pages.dev';
 export const translations = {
   "en": {
     "name": "English",
-    "title": "Keyboard Sound Tester & Simulator Online",
-    "description": "Compare mechanical keyboard sounds for free: clicky, tactile and linear switches, virtual keyboards and timed typing practice.",
-    "steps": "Choose Sound Effects, select a pack, then type or click the virtual keys. Adjust Volume to compare recordings with the same headphones.",
+    "title": "Keyboard Sound Tester & Mechanical Keyboard Simulator",
+    "description": "Try keyboard sounds online. Type or tap virtual keys to hear clicky, tactile and linear switches, mix in ambient audio and test your typing speed for free.",
+    "steps": "Select the sound name, select a pack, then type or click the virtual keys. Adjust Volume to compare recordings with the same headphones.",
     "note": "Keyloom plays recordings only while you interact with this page. No account or download is needed. Recordings compare sound, not physical switch feel. The typing exercises and advanced controls use English."
   },
   "es": {

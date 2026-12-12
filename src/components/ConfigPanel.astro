@@ -1,143 +1,379 @@
 ---
-// Studio Sound & Audio Configuration Card
+import {
+  AudioLines,
+  Shuffle,
+  Keyboard,
+  ListMusic,
+  Trees,
+  CirclePlay,
+  CirclePause,
+  ChevronsUpDown,
+  Check,
+  X,
+  ChevronDown,
+  Volume2,
+  VolumeX,
+} from '@lucide/astro';
 import { KEY_PRESETS, KEYBOARD_CASE_COLORS } from '../data/keyboards';
+const waves = [0, 0.85, 1.6].map((phase) =>
+  Array.from({ length: 201 }, (_, i) => {
+    const x = i / 200;
+    return (
+      (i ? 'L' : 'M') +
+      i +
+      ' ' +
+      (17 + Math.sin(x * Math.PI * 8.6 + phase) * Math.sin(x * Math.PI) * (phase ? 10 : 15)).toFixed(2)
+    );
+  }).join(' '),
+);
 ---
 
-<div class="app-card config-panel-card" id="config-panel-card">
-  <!-- Minimal Top Action Bar with Sound Effects Tag (in #D71921 Red) & Randomize Button -->
-  <div class="config-top-bar">
-    <div class="config-compact-tag sound-effects-tag">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <span>Sound Effects</span>
-    </div>
-
-    <!-- Randomize Combo Button (Randomizes Sound, Ambient, Layout, Case) -->
-    <button type="button" id="btn-random-sound" class="btn btn-random-highlight btn-xs" title="Randomize sound effect, ambient track, and keyboard layout">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="16 3 21 3 21 8"></polyline>
-        <line x1="4" y1="20" x2="21" y2="3"></line>
-        <polyline points="21 16 21 21 16 21"></polyline>
-        <line x1="15" y1="15" x2="21" y2="21"></line>
-        <line x1="4" y1="4" x2="9" y2="9"></line>
-      </svg>
-      <span>Randomize</span>
+<section class="app-card mixer" aria-label="Sound and keyboard settings">
+  <div class="mixer-head">
+    <AudioLines color="var(--accent-red)" />
+    <button
+      id="btn-random-sound"
+      title="Randomize sounds and keyboard"
+      aria-label="Randomize sounds and keyboard"
+    >
+      <Shuffle size={18} />
     </button>
   </div>
-
-  <!-- 4 Stacked Interactive Blocks -->
-  <div class="stacked-sound-blocks">
-    <!-- 1. SOUND EFFECT Block -->
-    <div class="sound-block-item" id="btn-change-sound" role="button" tabindex="0" title="Click to browse and change switch sounds">
-      <div class="block-icon-badge">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <path d="M6 8h.01"></path>
-          <path d="M10 8h.01"></path>
-          <path d="M14 8h.01"></path>
-          <path d="M18 8h.01"></path>
-          <path d="M7 16h10"></path>
-        </svg>
-      </div>
-      <div class="block-details">
-        <span class="block-label">Sound Effect</span>
-        <span class="block-current-value" id="current-sound-name">🟢 Razer Green (Blackwidow Elite)</span>
-        <span class="block-sub-value" id="current-sound-desc">Device Profiles • 19 audio samples</span>
-      </div>
-      <div class="block-arrow">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </div>
-    </div>
-
-    <!-- 2. AMBIENT SOUND Block -->
-    <div class="sound-block-item" id="btn-browse-ambient" role="button" tabindex="0" title="Click to choose ambient soundscapes">
-      <div class="block-icon-badge">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-        </svg>
-      </div>
-      <div class="block-details">
-        <span class="block-label">Ambient Sound</span>
-        <span class="block-current-value" id="current-ambient-name">🎧 No ambient sound</span>
-        <span class="block-sub-value" id="current-ambient-desc">Relaxing background atmosphere</span>
-      </div>
-      <div class="block-arrow">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </div>
-    </div>
-
-    <!-- 3. AMBIENT PLAYBACK Block -->
-    <div class="sound-block-item action-block" id="btn-toggle-ambient" role="button" tabindex="0" title="Toggle ambient sound playback">
-      <div class="block-icon-badge">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>
-        </svg>
-      </div>
-      <div class="block-details">
-        <span class="block-label">Ambient Playback</span>
-        <span class="block-current-value" id="ambient-play-status">Currently Stopped</span>
-      </div>
-      <div class="ambient-toggle-pill" id="ambient-btn-content">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
-        </svg>
-        <span>Play</span>
-      </div>
-    </div>
-
-    <!-- 4. KEYBOARD LAYOUT Block -->
-    <div class="layout-block-card">
-      <div class="layout-block-header">
-        <span class="block-label">Keyboard Layout</span>
-      </div>
-      <div class="config-select-row">
-        <select id="select-preset" class="custom-select" aria-label="Keyboard layout preset">
-          {KEY_PRESETS.map(preset => (<option value={preset.id}>{preset.name}</option>))}
-        </select>
-        <select id="select-case-color" class="custom-select" aria-label="Case color finish">
-          {KEYBOARD_CASE_COLORS.map(caseOpt => (<option value={caseOpt.id}>{caseOpt.name}</option>))}
-        </select>
-      </div>
-    </div>
+  <button id="btn-change-sound" class="mix-row" title="Choose keyboard sound">
+    <Keyboard />
+    <span id="current-sound-name"></span>
+    <span class="mix-tile">
+      <ListMusic />
+    </span>
+  </button>
+  <div class="mix-row">
+    <button id="ambient-wave" aria-label="Choose ambient sound">
+      <Trees />
+      <svg class="wave-lines" viewBox="0 0 200 34" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        {waves.map((d, i) => (
+          <path
+            d={d}
+            stroke="currentColor"
+            stroke-width={i ? 1.5 : 2.4}
+            vector-effect="non-scaling-stroke"
+            opacity={i ? 0.16 : 1}
+          />
+        ))}
+      </svg>
+    </button>
+    <button id="btn-toggle-ambient" class="mix-play" aria-label="Play ambience">
+      <CirclePlay size={16} />
+      <CirclePause size={16} />
+    </button>
+    <button id="btn-browse-ambient" class="mix-tile" aria-label="Browse ambient sounds">
+      <AudioLines />
+    </button>
   </div>
-
-  <!-- Single Master Volume Slider at Bottom with Smooth Drag Track -->
-  <div class="master-volume-container">
-    <div class="box-volume-control" id="master-box-volume">
-      <div class="box-volume-header">
-        <div class="box-volume-label-wrap">
-          <button type="button" id="btn-toggle-mute" class="btn btn-ghost btn-icon-xs" title="Toggle sound mute" aria-label="Toggle mute">
-            <span id="mute-btn-icon">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-            </span>
-          </button>
-          <span class="slider-label">Volume</span>
-        </div>
-        <span class="box-volume-pct" id="master-volume-pct">80%</span>
-      </div>
-      <div class="box-stepper-track" id="master-stepper-track" title="Click or drag to adjust volume">
-        <div class="volume-segment active" data-level="0.1"></div>
-        <div class="volume-segment active" data-level="0.2"></div>
-        <div class="volume-segment active" data-level="0.3"></div>
-        <div class="volume-segment active" data-level="0.4"></div>
-        <div class="volume-segment active" data-level="0.5"></div>
-        <div class="volume-segment active" data-level="0.6"></div>
-        <div class="volume-segment active" data-level="0.7"></div>
-        <div class="volume-segment active" data-level="0.8"></div>
-        <div class="volume-segment" data-level="0.9"></div>
-        <div class="volume-segment" data-level="1.0"></div>
-      </div>
-    </div>
+  <div class="mix-row">
+    <button class="preset" id="select-preset" aria-label="Keyboard layout" aria-haspopup="dialog">
+      <canvas class="mini-board" aria-hidden="true"></canvas>
+      <span>
+        <strong id="preset-title"></strong>
+        <small id="preset-detail"></small>
+      </span>
+      <span class="mix-tile">
+        <ChevronsUpDown size={16} />
+      </span>
+    </button>
+    <button class="mix-tile finish" id="select-case-color" aria-label="Case finish" aria-haspopup="dialog">
+      <i id="finish-color"></i>
+      <ChevronDown size={15} />
+    </button>
   </div>
-</div>
+  <div class="mix-row loudness">
+    <button id="btn-toggle-mute" aria-label="Mute audio">
+      <Volume2 />
+      <VolumeX />
+    </button>
+    <label id="master-stepper-track">
+      {Array.from({ length: 20 }, (_, i) => (
+        <i class="volume-segment" data-level={(i + 1) / 20} />
+      ))}
+      <input type="range" aria-label="Master volume" min="0" max="100" step="5" />
+    </label>
+    <output id="master-volume-pct"></output>
+  </div>
+</section>
+<dialog id="keyboard-options" aria-labelledby="options-heading">
+  <header>
+    <h2 id="options-heading"></h2>
+    <button id="close-options" aria-label="Close">
+      <X size={18} />
+    </button>
+  </header>
+  <div class="choices">
+    {KEY_PRESETS.map((p) => (
+      <button data-layout={p.id}>
+        <canvas class="mini-board" aria-hidden="true"></canvas>
+        <span>{p.name}</span>
+        <Check size={17} />
+      </button>
+    ))}
+    {KEYBOARD_CASE_COLORS.map((c) => (
+      <button data-finish={c.id}>
+        <i style={{ background: c.background }}></i>
+        <span>{c.name}</span>
+        <Check size={17} />
+      </button>
+    ))}
+  </div>
+</dialog>
+<style>
+  .mixer {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    padding: 14px 17px 10px;
+    border-radius: 17px;
+    height: 100%;
+    min-height: 326px;
+  }
+  .mixer button,
+  .mixer input {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .mixer-head,
+  .mix-row,
+  .preset,
+  #ambient-wave,
+  .mixer button,
+  .mix-tile,
+  #master-stepper-track {
+    display: flex;
+    align-items: center;
+    gap: clamp(7px, 3.2cqw, 14px);
+    min-width: 0;
+  }
+  .mixer-head {
+    justify-content: space-between;
+  }
+  .mixer-head button {
+    height: 28px;
+    width: 32px;
+    justify-content: center;
+  }
+  .mix-row,
+  .mixer button.mix-row {
+    flex: 1;
+    width: 100%;
+    font-size: clamp(14px, 4.6cqw, 18px);
+    text-align: left;
+  }
+  .mix-row + .mix-row {
+    border-top: 1px solid var(--border-color);
+  }
+  .mixer :global(svg) {
+    flex-shrink: 0;
+  }
+  #current-sound-name,
+  .preset > span:nth-child(2) {
+    flex: 1;
+    overflow-wrap: anywhere;
+    line-height: 1.18;
+  }
+  .mix-tile,
+  .mixer .mix-tile,
+  .mixer .mix-play {
+    background: var(--accent-subtle);
+    height: 38px;
+    width: 38px;
+    justify-content: center;
+    border-radius: 10px;
+    flex: none;
+  }
+  .mixer button:hover,
+  .mixer label:hover {
+    color: var(--accent-red);
+  }
+  .mixer .mix-play {
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: var(--accent-primary-text);
+    width: 33px;
+    height: 33px;
+  }
+  .mixer button[aria-pressed='true'] :global(svg:first-child),
+  .mixer button:not([aria-pressed='true']):is(.mix-play, #btn-toggle-mute) :global(svg:last-child) {
+    display: none;
+  }
+  #ambient-wave,
+  .preset {
+    flex: 1;
+  }
+  #ambient-wave .wave-lines {
+    width: 0;
+    flex: 1;
+    height: 44px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #ambient-wave.playing .wave-lines path {
+      transform-origin: center;
+      animation: pulse 1.25s ease-in-out infinite alternate;
+    }
+    #ambient-wave.playing .wave-lines path:nth-child(2) {
+      animation-delay: -0.8s;
+    }
+    #ambient-wave.playing .wave-lines path:nth-child(3) {
+      animation-delay: -1.6s;
+    }
+  }
+  @keyframes pulse {
+    from {
+      transform: scaleY(0.23);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  .mixer label {
+    position: relative;
+  }
+  .mixer input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+  }
+  .mixer label:focus-within {
+    outline: 2px solid var(--accent-red);
+    outline-offset: 3px;
+  }
+  .preset small {
+    display: block;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  .mixer .finish {
+    width: 50px;
+    gap: 3px;
+  }
+  .finish i {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #8886;
+  }
+  .mini-board {
+    display: block;
+    width: 28%;
+    padding: 3px;
+    border-radius: 4px;
+    flex: none;
+    box-shadow:
+      inset 0 0 0 1px #0002,
+      0 2px 0 #0003;
+  }
+  .mixer .preset {
+    text-align: left;
+    font-size: inherit;
+  }
+  #keyboard-options {
+    padding: 14px;
+    margin: auto;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: var(--shadow-dropdown);
+    width: min(420px, 94vw);
+    max-height: 85dvh;
+  }
+  #keyboard-options::backdrop {
+    background: #0005;
+    backdrop-filter: blur(3px);
+  }
+  #keyboard-options header,
+  #keyboard-options button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #keyboard-options header {
+    justify-content: space-between;
+    padding: 0 4px 10px;
+  }
+  #options-heading {
+    font-size: 18px;
+  }
+  #keyboard-options button {
+    font: inherit;
+    font-size: 14px;
+    color: inherit;
+    border: 1px solid transparent;
+    background: none;
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    text-align: left;
+  }
+  #keyboard-options .choices {
+    display: grid;
+    gap: 5px;
+  }
+  #keyboard-options .choices button {
+    width: 100%;
+    min-height: 54px;
+    background: var(--bg-canvas);
+  }
+  #keyboard-options .choices button[aria-pressed='true'] {
+    background: var(--accent-red-subtle);
+  }
+  #keyboard-options button:hover {
+    border-color: var(--border-focus);
+  }
+  #keyboard-options .choices button > :global(svg) {
+    margin-left: auto;
+    color: var(--accent-red);
+    visibility: hidden;
+    flex: none;
+  }
+  #keyboard-options .choices button[aria-pressed='true'] > :global(svg) {
+    visibility: visible;
+  }
+  #keyboard-options .mini-board {
+    width: 84px;
+  }
+  #keyboard-options i {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #8885;
+  }
+  #keyboard-options[data-mode='layout'] [data-finish],
+  #keyboard-options[data-mode='finish'] [data-layout] {
+    display: none;
+  }
+  .mix-row.loudness {
+    flex: 0.64;
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding-top: 6px;
+  }
+  #master-stepper-track {
+    flex: 1;
+    gap: 2.1%;
+    height: 36px;
+  }
+  #master-stepper-track i {
+    height: 19px;
+    border-radius: 4px;
+    flex: 1;
+    background: var(--accent-subtle);
+  }
+  #master-stepper-track i.active {
+    background: var(--accent-primary);
+  }
+</style>

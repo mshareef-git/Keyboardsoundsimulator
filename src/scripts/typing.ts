@@ -1,6 +1,6 @@
 // Typing practice and analytics engine with Timed modes & Cadence Telemetry
 
-import { getRandomPrompt, type TypingPrompt } from '../data/typing-prompts';
+import type { TypingPrompt } from '../data/typing-prompts';
 import { storage, type StoredSession } from './storage';
 
 export interface WpmHistoryPoint {
@@ -29,10 +29,10 @@ export interface TypingMetrics {
 
 export type MetricsUpdateCallback = (metrics: TypingMetrics) => void;
 export type SessionCompleteCallback = (
-  session: StoredSession, 
-  isNewBest: boolean, 
+  session: StoredSession,
+  isNewBest: boolean,
   prevSession: StoredSession | null,
-  detailedMetrics: TypingMetrics
+  detailedMetrics: TypingMetrics,
 ) => void;
 
 export class TypingEngine {
@@ -40,11 +40,13 @@ export class TypingEngine {
   private typedChars: string[] = [];
   private charStatus: ('correct' | 'incorrect' | 'pending')[] = [];
   private mistypedChars: Record<string, number> = {};
-  
+
   private timedDuration: number = 30; // 15, 30, 60 or 0 for standard prompt
   private startTime: number | null = null;
   private lastKeystrokeTime: number | null = null;
-  private keystrokeIntervals: number[] = [];
+  private intervals = 0;
+  private meanInterval = 0;
+  private sumSquares = 0;
   private timerInterval: number | null = null;
   private elapsedSeconds: number = 0;
   private isFinished: boolean = false;
@@ -57,8 +59,8 @@ export class TypingEngine {
   private onMetricsUpdate: MetricsUpdateCallback | null = null;
   private onSessionComplete: SessionCompleteCallback | null = null;
 
-  constructor() {
-    this.currentPrompt = getRandomPrompt();
+  constructor(private getPrompt: (length?: TypingPrompt['length']) => TypingPrompt) {
+    this.currentPrompt = this.getPrompt();
     this.initPromptState();
   }
 
@@ -77,7 +79,7 @@ export class TypingEngine {
   }
 
   public nextRandomPrompt(length?: 'short' | 'medium' | 'long'): TypingPrompt {
-    this.currentPrompt = getRandomPrompt(length);
+    this.currentPrompt = this.getPrompt(length);
     this.reset();
     return this.currentPrompt;
   }
@@ -107,7 +109,7 @@ export class TypingEngine {
     this.peakWpm = 0;
     this.wpmHistory = [];
     this.lastKeystrokeTime = null;
-    this.keystrokeIntervals = [];
+    this.intervals = this.meanInterval = this.sumSquares = 0;
 
     if (this.timerInterval) {
       clearInterval(this.timerInterval);
@@ -122,7 +124,11 @@ export class TypingEngine {
   }
 
   public handleInput(char: string, isBackspace: boolean = false): void {
-    if (this.isFinished) return;
+    if (this.isFinished || (isBackspace && this.typedChars.length === 0)) return;
+    if (this.startTime && this.timedDuration && Date.now() - this.startTime >= this.timedDuration * 1000) {
+      this.finishSession();
+      return;
+    }
 
     const now = performance.now();
 
@@ -132,15 +138,15 @@ export class TypingEngine {
       this.timerInterval = window.setInterval(() => {
         if (this.startTime && !this.isFinished) {
           this.elapsedSeconds = Math.max(1, Math.round((Date.now() - this.startTime) / 1000));
-          
+
           const currentMetrics = this.computeMetrics();
-          
+
           // Sample WPM history every second
           this.wpmHistory.push({
             time: this.elapsedSeconds,
             wpm: currentMetrics.wpm,
             rawWpm: currentMetrics.rawWpm,
-            accuracy: currentMetrics.accuracy
+            accuracy: currentMetrics.accuracy,
           });
 
           if (currentMetrics.wpm > this.peakWpm) {
@@ -162,7 +168,10 @@ export class TypingEngine {
     if (this.lastKeystrokeTime !== null) {
       const interval = now - this.lastKeystrokeTime;
       if (interval > 10 && interval < 3000) {
-        this.keystrokeIntervals.push(interval);
+        // Online variance avoids scanning all previous intervals per keystroke.
+        const delta = interval - this.meanInterval;
+        this.meanInterval += delta / ++this.intervals;
+        this.sumSquares += delta * (interval - this.meanInterval);
       }
     }
     this.lastKeystrokeTime = now;
@@ -186,10 +195,10 @@ export class TypingEngine {
     // If reached end of prompt in timed mode, seamlessly append another sentence
     if (currentIndex >= targetText.length) {
       if (this.timedDuration > 0) {
-        const next = getRandomPrompt();
+        const next = this.getPrompt();
         this.currentPrompt = {
           ...this.currentPrompt,
-          text: this.currentPrompt.text + ' ' + next.text
+          text: this.currentPrompt.text + ' ' + next.text,
         };
         const needed = this.currentPrompt.text.length - this.charStatus.length;
         for (let i = 0; i < needed; i++) {
@@ -204,7 +213,7 @@ export class TypingEngine {
     const expectedChar = this.currentPrompt.text[currentIndex];
 
     // Match exact char or case-insensitively for letters (so capital letters don't cascade fail)
-    const isMatch = char === expectedChar || (char.toLowerCase() === expectedChar.toLowerCase());
+    const isMatch = char === expectedChar || char.toLowerCase() === expectedChar.toLowerCase();
 
     if (isMatch) {
       this.charStatus[currentIndex] = 'correct';
@@ -233,7 +242,8 @@ export class TypingEngine {
       this.timerInterval = null;
     }
 
-    const duration = Math.max(1, Math.round((Date.now() - (this.startTime || Date.now())) / 1000));
+    const duration =
+      this.timedDuration || Math.max(1, Math.round((Date.now() - (this.startTime || Date.now())) / 1000));
     this.elapsedSeconds = duration;
 
     const metrics = this.computeMetrics();
@@ -246,7 +256,7 @@ export class TypingEngine {
       errors: metrics.errors,
       totalKeystrokes: metrics.totalKeystrokes,
       durationSeconds: duration,
-      promptTitle: this.currentPrompt.title
+      promptTitle: this.currentPrompt.title,
     };
 
     const { isNewBest, prevSession } = storage.saveCompletedSession(sessionRecord);
@@ -259,12 +269,19 @@ export class TypingEngine {
 
   public computeMetrics(): TypingMetrics {
     const elapsedMinutes = Math.max(1 / 60, this.elapsedSeconds / 60);
-    const wpm = Math.round((this.correctCount / 5) / elapsedMinutes);
-    const rawWpm = Math.round((this.totalKeystrokes / 5) / elapsedMinutes);
+    const wpm = Math.round(this.correctCount / 5 / elapsedMinutes);
+    const rawWpm = Math.round(this.totalKeystrokes / 5 / elapsedMinutes);
     const cpm = Math.round(this.correctCount / elapsedMinutes);
-    const accuracy = this.totalKeystrokes > 0
-      ? Math.max(0, Math.min(100, Math.round((this.correctCount / this.totalKeystrokes) * 100)))
-      : 100;
+    const accuracy =
+      this.totalKeystrokes > 0
+        ? Math.max(
+            0,
+            Math.min(
+              100,
+              Math.round(((this.totalKeystrokes - this.errorCount) / this.totalKeystrokes) * 100),
+            ),
+          )
+        : 100;
 
     let progressPercent = 0;
     let timeLeft = 0;
@@ -273,17 +290,17 @@ export class TypingEngine {
       timeLeft = Math.max(0, this.timedDuration - this.elapsedSeconds);
       progressPercent = Math.min(100, Math.round((this.elapsedSeconds / this.timedDuration) * 100));
     } else {
-      progressPercent = Math.min(100, Math.round((this.typedChars.length / this.currentPrompt.text.length) * 100));
+      progressPercent = Math.min(
+        100,
+        Math.round((this.typedChars.length / this.currentPrompt.text.length) * 100),
+      );
       timeLeft = this.elapsedSeconds;
     }
 
     // Compute consistency score based on standard deviation of keystroke intervals
-    let consistencyScore = 95;
-    if (this.keystrokeIntervals.length > 5) {
-      const avg = this.keystrokeIntervals.reduce((a, b) => a + b, 0) / this.keystrokeIntervals.length;
-      const variance = this.keystrokeIntervals.reduce((sum, val) => sum + Math.pow(val - avg, 2), 0) / this.keystrokeIntervals.length;
-      const stdDev = Math.sqrt(variance);
-      const cv = (stdDev / avg) * 100; // coefficient of variation
+    let consistencyScore = 0;
+    if (this.intervals > 5) {
+      const cv = (Math.sqrt(this.sumSquares / this.intervals) / this.meanInterval) * 100;
       consistencyScore = Math.max(50, Math.min(100, Math.round(100 - cv * 0.5)));
     }
 
@@ -301,7 +318,7 @@ export class TypingEngine {
       mistypedChars: { ...this.mistypedChars },
       wpmHistory: [...this.wpmHistory],
       peakWpm: Math.max(this.peakWpm, wpm),
-      consistencyScore
+      consistencyScore,
     };
   }
 
@@ -312,7 +329,11 @@ export class TypingEngine {
   }
 
   public getCharStatusList(): ('correct' | 'incorrect' | 'pending')[] {
-    return [...this.charStatus];
+    return this.charStatus;
+  }
+
+  public getTypedCharacter(index: number) {
+    return this.typedChars[index];
   }
 
   public getCurrentIndex(): number {

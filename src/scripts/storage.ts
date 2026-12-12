@@ -23,7 +23,7 @@ export interface UserPreferences {
   ambientTrackId: string | null;
   ambientVolume: number; // 0 to 1
   ambientPlaying: boolean;
-  favoriteSoundIds: string[];
+  background?: 'default' | 'mist' | 'meadow';
   recentSoundIds: string[];
   bestWpm: number;
   sessionHistory: StoredSession[];
@@ -42,7 +42,6 @@ const DEFAULT_PREFERENCES: UserPreferences = {
   ambientTrackId: null,
   ambientVolume: 0.5,
   ambientPlaying: false,
-  favoriteSoundIds: ['cherrymx-brown-pbt', 'akko_lavender_purples', 'kalimba', 'banana-split-lubed'],
   recentSoundIds: ['cherrymx-brown-pbt'],
   bestWpm: 0,
   sessionHistory: []
@@ -62,28 +61,6 @@ export class StorageService {
   public update(partial: Partial<UserPreferences>): void {
     this.prefs = { ...this.prefs, ...partial };
     this.save();
-  }
-
-  public addFavoriteSound(soundId: string): void {
-    if (!this.prefs.favoriteSoundIds.includes(soundId)) {
-      this.prefs.favoriteSoundIds.push(soundId);
-      this.save();
-    }
-  }
-
-  public removeFavoriteSound(soundId: string): void {
-    this.prefs.favoriteSoundIds = this.prefs.favoriteSoundIds.filter(id => id !== soundId);
-    this.save();
-  }
-
-  public toggleFavoriteSound(soundId: string): boolean {
-    if (this.prefs.favoriteSoundIds.includes(soundId)) {
-      this.removeFavoriteSound(soundId);
-      return false;
-    } else {
-      this.addFavoriteSound(soundId);
-      return true;
-    }
   }
 
   public recordRecentSound(soundId: string): void {
@@ -110,7 +87,7 @@ export class StorageService {
   }
 
   private load(): UserPreferences {
-    if (typeof window === 'undefined' || !window.localStorage) {
+    if (typeof window === 'undefined') {
       return DEFAULT_PREFERENCES;
     }
     try {
@@ -124,7 +101,7 @@ export class StorageService {
   }
 
   private save(): void {
-    if (typeof window === 'undefined' || !window.localStorage) return;
+    if (typeof window === 'undefined') return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.prefs));
     } catch {

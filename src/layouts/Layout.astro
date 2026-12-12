@@ -1,30 +1,93 @@
 ---
 import '../styles/global.css';
 import { translations, locales, localePath, SITE, type Locale } from '../i18n/content';
-const { lang = 'en' } = Astro.props as { lang?: Locale };
-const copy = translations[lang];
-const canonical = SITE + localePath(lang);
-const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Keyloom', url: canonical, description: copy.description, inLanguage: lang, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+import { SOUND_PACKS } from '../data/sound-packs.generated';
+import { AMBIENT_TRACKS } from '../data/ambient-tracks';
+interface Props {
+  lang?: Locale;
+  page?: 'sounds' | 'home' | 'game' | 'simulator';
+}
+const { lang = 'en', page = 'simulator' } = Astro.props;
+const simulator = page === 'simulator';
+const copy = simulator
+  ? translations[lang]
+  : page === 'home'
+    ? {
+        title: 'Keyboard Sound Test & Ambient Sounds',
+        description:
+          'Try a mechanical keyboard sound with rain, ocean waves or a campfire. Explore ' +
+          SOUND_PACKS.length +
+          ' keyboard sound packs, ambient loops, typing tests and the Sisyphus typing game.',
+      }
+    : page === 'sounds'
+      ? {
+          title: SOUND_PACKS.length + ' Keyboard Sound Packs – Listen & Compare',
+          description:
+            'Preview keyboard sounds by category, from Cherry MX switches and deep thock to MacBook, iPhone and piano. Try any pack in the free keyboard simulator.',
+        }
+      : {
+          title: 'Sishpys Typing Game – The Climb of Sisyphus',
+          description:
+            'Type the story of Sisyphus to push a boulder uphill. Choose your typing sounds, add ambience and see how far you climb before time runs out.',
+        };
+const canonical = SITE + (simulator ? localePath(lang) : '/' + page + '/');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type':
+    page === 'sounds'
+      ? 'CollectionPage'
+      : page === 'home'
+        ? 'WebPage'
+        : page === 'game'
+          ? 'VideoGame'
+          : 'WebApplication',
+  name: page === 'simulator' ? 'Keyloom' : copy.title,
+  url: canonical,
+  description: copy.description,
+  inLanguage: lang,
+  isAccessibleForFree: true,
+  ...(page === 'home' || page === 'sounds'
+    ? { isPartOf: { '@type': 'WebSite', name: 'Keyloom', url: SITE } }
+    : {
+        applicationCategory: simulator ? 'UtilitiesApplication' : 'GameApplication',
+        operatingSystem: 'Web browser',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        featureList: [
+          SOUND_PACKS.length + ' keyboard sound packs',
+          AMBIENT_TRACKS.length + ' ambient loops',
+          'Timed typing practice',
+          'Zen mode',
+        ],
+      }),
+};
 ---
+
 <!doctype html>
-<html lang={lang} data-theme="dark"><head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{copy.title} | Keyloom</title>
-<meta name="description" content={copy.description} />
-<meta name="google-site-verification" content="STkOfSxLey3St9YLy6wn3LNeusRGyAGeUUshri9F93Q" />
-<link rel="canonical" href={canonical} />
-{locales.map(code => <link rel="alternate" hreflang={code} href={SITE + localePath(code)} />)}
-<link rel="alternate" hreflang="x-default" href={SITE + '/'} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content={canonical} />
-<meta property="og:title" content={copy.title} />
-<meta property="og:description" content={copy.description} />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content={copy.title} />
-<meta name="twitter:description" content={copy.description} />
-<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
-</head><body><slot /></body></html>
+<html lang={lang} data-theme={page === 'home' || page === 'sounds' ? 'light' : 'dark'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{copy.title} | Keyloom</title>
+    <meta name="description" content={copy.description} />
+    <meta name="google-site-verification" content="STkOfSxLey3St9YLy6wn3LNeusRGyAGeUUshri9F93Q" />
+    <link rel="canonical" href={canonical} />
+    {simulator &&
+      locales.map((code) => <link rel="alternate" hreflang={code} href={SITE + localePath(code)} />)}
+    {simulator && <link rel="alternate" hreflang="x-default" href={SITE + '/'} />}
+    <link rel="icon" href="/favicon-96x96.png" />
+    <meta property="og:image" content={SITE + '/web-app-manifest-512x512.png'} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={copy.title} />
+    <meta name="twitter:description" content={copy.description} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

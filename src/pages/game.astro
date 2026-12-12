@@ -1,0 +1,46 @@
+---
+import SisyphusStage from '../game/SisyphusStage.astro';
+import Layout from '../layouts/Layout.astro';
+import TypingPanel from '../game/TypingPanel.astro';
+import ConfigPanel from '../game/ConfigPanel.astro';
+import AudioLibrary from '../game/AudioLibrary.astro';
+import ZenMode from '../game/ZenMode.astro';
+import '../game/ascent.css';
+---
+
+<Layout page="game">
+  <h1 class="sr-only">Sishpys typing game</h1>
+  <a href="/" class="game-back">
+    ← Keyloom
+  </a>
+  <main class="container app-workspace">
+    <div id="main-ascent-mount">
+      <SisyphusStage />
+    </div>
+    <section class="typing-section" aria-label="Typing Practice Area">
+      <TypingPanel />
+    </section>
+    <section class="bottom-grid-section" id="bottom-grid-section" aria-label="Sound and session controls">
+      <div class="settings-grid-col" id="settings-grid-col">
+        <ConfigPanel />
+      </div>
+    </section>
+  </main>
+
+  <AudioLibrary kind="keyboard" />
+  <AudioLibrary kind="ambient" />
+  <ZenMode />
+  <script src="../game/app.ts"></script>
+</Layout>
+
+<style is:global>
+  .typing-target-area {
+    min-height: 68px;
+  }
+  .typing-prompt-display {
+    white-space: nowrap;
+    overflow: hidden;
+    word-break: normal;
+    padding: 6px 0;
+  }
+</style>

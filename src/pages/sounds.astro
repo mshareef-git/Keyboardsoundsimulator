@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ArrowUpRight, Keyboard, CirclePlay } from '@lucide/astro';
+import { SOUND_CATEGORIES, SOUND_PACKS } from '../data/sound-packs.generated';
+const groups = SOUND_CATEGORIES.slice(1).map((category) => ({
+  category,
+  slug: category.split(' ')[0].toLowerCase(),
+  packs: SOUND_PACKS.filter((pack) => pack.category === category),
+}));
+---
+
+<Layout page="sounds">
+  <main>
+    <header>
+      <a href="/home/">
+        <Keyboard />
+        Keyloom
+      </a>
+      <a href="/">
+        Open simulator <ArrowUpRight size={20} />
+      </a>
+    </header>
+    <h1>Keyboard sound library</h1>
+    <p>
+      Listen to {SOUND_PACKS.length} sound packs. Press play to hear a single key, or choose a name to try a
+      pack as you type.
+    </p>
+    <p class="tone-note">
+      Deep, balanced and bright group custom packs by the relative brightness of their recordings. Named
+      switches have their own section.
+    </p>
+    <input
+      id="filter"
+      type="search"
+      aria-label="Search sound packs"
+      placeholder="Search by sound, category or switch type"
+    />
+    <p hidden id="empty" role="status">
+      No matching packs. Try “clicky” or “piano”.
+    </p>
+    <nav>
+      {groups.map((group) => (
+        <a href={'#' + group.slug}>{group.category}</a>
+      ))}
+    </nav>
+    {groups.map(({ category, slug, packs }) => (
+      <section id={slug}>
+        <h2>{category}</h2>
+        <ul>
+          {packs.map((pack) => (
+            <li data-filter={[pack.name, category, ...pack.tags].join(' ').toLowerCase()}>
+              <button aria-label={'Play ' + pack.name} data-sample={pack.defines['30'] || pack.previewUrl}>
+                <CirclePlay size={22} />
+              </button>
+              <a href={'/?sound=' + pack.id}>
+                <span>
+                  {pack.name}
+                  <small>
+                    {pack.tags[0] === 'keyboard' ? '' : pack.tags[0] + ' · '}
+                    {pack.audioCount} {pack.audioCount === 1 ? 'sample' : 'samples'}
+                  </small>
+                </span>
+                <ArrowUpRight size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</Layout>
+<script src="../scripts/audition.ts"></script>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#filter')!;
+  input.oninput = () => {
+    const query = input.value.trim().toLowerCase();
+    let found = false;
+    document.querySelectorAll<HTMLElement>('section').forEach((section) => {
+      const rows = section.querySelectorAll<HTMLElement>('li');
+      rows.forEach((row) => (row.hidden = !row.dataset.filter!.includes(query)));
+      section.hidden = !section.querySelector('li:not([hidden])');
+      document.querySelector<HTMLElement>('nav a[href="#' + section.id + '"]')!.hidden = section.hidden;
+      if (!section.hidden) found = true;
+    });
+    document.getElementById('empty')!.hidden = found;
+  };
+</script>
+<style>
+  .tone-note {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+  [hidden] {
+    display: none;
+  }
+  input {
+    display: block;
+    width: min(100%, 600px);
+    font: inherit;
+    padding: 14px 16px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    margin-top: 30px;
+  }
+
+  main {
+    padding: 0 max(5%, (100% - 1100px)/2) 90px;
+    background: white;
+    font-size: 16px;
+  }
+  header,
+  nav,
+  li,
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header {
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+  }
+  a,
+  button {
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  button {
+    background: transparent;
+    border: 0;
+    padding: 10px 5px;
+  }
+  button:hover,
+  a:hover,
+  .listening {
+    color: var(--accent-red);
+  }
+  header a:first-child {
+    font-weight: 650;
+    font-size: 21px;
+  }
+  h1 {
+    margin: 64px 0 18px;
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+  p {
+    font-size: 20px;
+    max-width: 620px;
+    color: var(--text-secondary);
+  }
+  nav {
+    flex-wrap: wrap;
+    margin: 32px 0;
+  }
+  nav a {
+    font-size: 14px;
+    padding: 9px 14px;
+    background: #f5f5f5;
+    border-radius: 28px;
+  }
+  section {
+    padding-top: 36px;
+  }
+  h2 {
+    margin-bottom: 18px;
+    font-size: 28px;
+    letter-spacing: -0.04em;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    column-gap: 32px;
+  }
+  li {
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+  }
+  li a {
+    flex: 1;
+    justify-content: space-between;
+  }
+  small {
+    display: block;
+    color: var(--text-secondary);
+  }
+</style>
